@@ -195,7 +195,7 @@ Xcalibur.Weather.Models/
 
 ## Latest Updates
 
-### v1.0.14
+### v1.0.15
 - **Bug Fixes**: Added comprehensive index out of range protections
   - `HourlyForecastPoint.Map` now validates all array indices before access
   - Guards against null arrays and negative indices
