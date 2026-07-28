@@ -151,15 +151,5 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         [JsonPropertyName("wind_gusts_10m_max")]
         public string? WindGustsMax { get; set; }
 
-        /// <summary>
-        /// Gets or sets the uv index maximum.
-        /// </summary>
-        /// <value>
-        /// The uv index maximum.
-        /// </value>
-        [JsonPropertyName("uv_index_max")]
-        // ReSharper disable once InconsistentNaming
-        public string? UVIndexMax { get; set; }
-
     }
 }

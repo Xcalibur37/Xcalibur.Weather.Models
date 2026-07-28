@@ -163,6 +163,25 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.HourlyWeather
         public double?[]? WindGusts10m { get; set; }
 
         /// <summary>
+        /// Gets or sets the soil moisture9to27cm.
+        /// </summary>
+        /// <value>
+        /// The soil moisture9to27cm.
+        /// </value>
+        [JsonPropertyName("soil_moisture_9_to_27cm")]
+        public double?[]? SoilMoisture9to27cm { get; set; }
+
+
+        /// <summary>
+        /// Gets or sets the soil moisture27to81cm.
+        /// </summary>
+        /// <value>
+        /// The soil moisture27to81cm.
+        /// </value>
+        [JsonPropertyName("soil_moisture_27_to_81cm")]
+        public double?[]? SoilMoisture27to81cm { get; set; }
+
+        /// <summary>
         /// Gets or sets the uv index maximum.
         /// </summary>
         /// <value>

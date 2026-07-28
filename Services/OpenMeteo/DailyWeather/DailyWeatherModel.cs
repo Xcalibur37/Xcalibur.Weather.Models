@@ -10,22 +10,22 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
     public class DailyWeatherModel : BaseModel
     {
         /// <summary>
-        /// Gets or sets the temperature maximum.
-        /// </summary>
-        /// <value>
-        /// The temperature maximum.
-        /// </value>
-        [JsonPropertyName("temperature_2m_max")]
-        public List<double?>? TemperatureMax { get; set; }
-
-        /// <summary>
         /// Gets or sets the temperature minimum.
         /// </summary>
         /// <value>
         /// The temperature minimum.
         /// </value>
         [JsonPropertyName("temperature_2m_min")]
-        public List<double?>? TemperatureMin { get; set; }
+        public double?[]? TemperatureMin { get; set; }
+
+        /// <summary>
+        /// Gets or sets the temperature maximum.
+        /// </summary>
+        /// <value>
+        /// The temperature maximum.
+        /// </value>
+        [JsonPropertyName("temperature_2m_max")]
+        public double?[]? TemperatureMax { get; set; }
 
         /// <summary>
         /// Gets or sets the sunrise.
@@ -34,7 +34,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The sunrise.
         /// </value>
         [JsonPropertyName("sunrise")]
-        public List<string?>? Sunrise { get; set; }
+        public string?[]? Sunrise { get; set; }
 
         /// <summary>
         /// Gets or sets the sunset.
@@ -43,7 +43,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The sunset.
         /// </value>
         [JsonPropertyName("sunset")]
-        public List<string?>? Sunset { get; set; }
+        public string?[]? Sunset { get; set; }
 
         /// <summary>
         /// Gets or sets the duration of the daylight.
@@ -52,7 +52,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The duration of the daylight.
         /// </value>
         [JsonPropertyName("daylight_duration")]
-        public List<double?>? DaylightDuration { get; set; }
+        public double?[]? DaylightDuration { get; set; }
 
         /// <summary>
         /// Gets or sets the duration of the sunshine.
@@ -61,7 +61,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The duration of the sunshine.
         /// </value>
         [JsonPropertyName("sunshine_duration")]
-        public List<double?>? SunshineDuration { get; set; }
+        public double?[]? SunshineDuration { get; set; }
 
         /// <summary>
         /// Gets or sets the rain sum.
@@ -70,7 +70,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The rain sum.
         /// </value>
         [JsonPropertyName("rain_sum")]
-        public List<double?>? RainSum { get; set; }
+        public double?[]? RainSum { get; set; }
 
         /// <summary>
         /// Gets or sets the showers sum.
@@ -79,7 +79,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The showers sum.
         /// </value>
         [JsonPropertyName("showers_sum")]
-        public List<double?>? ShowersSum { get; set; }
+        public double?[]? ShowersSum { get; set; }
 
         /// <summary>
         /// Gets or sets the snowfall sum.
@@ -88,7 +88,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The snowfall sum.
         /// </value>
         [JsonPropertyName("snowfall_sum")]
-        public List<double?>? SnowfallSum { get; set; }
+        public double?[]? SnowfallSum { get; set; }
 
         /// <summary>
         /// Gets or sets the precipitation sum.
@@ -97,7 +97,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The precipitation sum.
         /// </value>
         [JsonPropertyName("precipitation_sum")]
-        public List<double?>? PrecipitationSum { get; set; }
+        public double?[]? PrecipitationSum { get; set; }
 
         /// <summary>
         /// Gets or sets the precipitation hours.
@@ -106,7 +106,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The precipitation hours.
         /// </value>
         [JsonPropertyName("precipitation_hours")]
-        public List<double?>? PrecipitationHours { get; set; }
+        public double?[]? PrecipitationHours { get; set; }
 
         /// <summary>
         /// Gets or sets the precipitation probability maximum.
@@ -115,7 +115,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The precipitation probability maximum.
         /// </value>
         [JsonPropertyName("precipitation_probability_max")]
-        public List<double?>? PrecipitationProbabilityMax { get; set; }
+        public double?[]? PrecipitationProbabilityMax { get; set; }
 
         /// <summary>
         /// Gets or sets the wind speed maximum.
@@ -124,7 +124,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The wind speed maximum.
         /// </value>
         [JsonPropertyName("wind_speed_10m_max")]
-        public List<double?>? WindSpeedMax { get; set; }
+        public double?[]? WindSpeedMax { get; set; }
 
         /// <summary>
         /// Gets or sets the wind gusts maximum.
@@ -133,16 +133,6 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         /// The wind gusts maximum.
         /// </value>
         [JsonPropertyName("wind_gusts_10m_max")]
-        public List<double?>? WindGustsMax { get; set; }
-
-        /// <summary>
-        /// Gets or sets the uv index maximum.
-        /// </summary>
-        /// <value>
-        /// The uv index maximum.
-        /// </value>
-        [JsonPropertyName("uv_index_max")]
-        // ReSharper disable once InconsistentNaming
-        public List<double?>? UVIndexMax { get; set; }
+        public double?[]? WindGustsMax { get; set; }
     }
 }

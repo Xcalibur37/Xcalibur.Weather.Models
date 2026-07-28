@@ -21,20 +21,20 @@ public class DailyForecastPoint : BaseForecastPoint
     public DateOnly? DateObject { get; set; }
 
     /// <summary>
-    /// Gets or sets the high temporary.
-    /// </summary>
-    /// <value>
-    /// The high temporary.
-    /// </value>
-    public double? HighTemp { get; set; }
-
-    /// <summary>
     /// Gets or sets the low temporary.
     /// </summary>
     /// <value>
     /// The low temporary.
     /// </value>
     public double? LowTemp { get; set; }
+
+    /// <summary>
+    /// Gets or sets the high temporary.
+    /// </summary>
+    /// <value>
+    /// The high temporary.
+    /// </value>
+    public double? HighTemp { get; set; }
 
     /// <summary>
     /// Gets or sets the precipitation probability.
@@ -132,15 +132,6 @@ public class DailyForecastPoint : BaseForecastPoint
     /// </value>
     public double? WindGustMax { get; set; }
 
-    /// <summary>
-    /// Gets or sets the uv index maximum.
-    /// </summary>
-    /// <value>
-    /// The uv index maximum.
-    /// </value>
-    // ReSharper disable once InconsistentNaming
-    public double? UVIndexMax { get; set; }
-
     #endregion
 
     #region Constructors
@@ -176,7 +167,7 @@ public class DailyForecastPoint : BaseForecastPoint
     /// <param name="data">The data.</param>
     /// <param name="index">The i.</param>
     /// <param name="nowValue">The now value.</param>
-    private void Map(DailyWeatherModel? data, int index, string? nowValue = null)
+    public void Map(DailyWeatherModel? data, int index, string? nowValue = null)
     {
         if (data is null) return;
         
@@ -186,34 +177,61 @@ public class DailyForecastPoint : BaseForecastPoint
         DateObject = DateOnly.Parse(dateValue!);
 
         // Weather codes
-        WeatherCode = data.WeatherCodes?[index];
-        
+        WeatherCode = data.WeatherCodes is not null && index < data.WeatherCodes.Length
+            ? data.WeatherCodes[index]
+            : WeatherCode;
+
         // Temp starts in Celsius by default.
-        HighTemp = data.TemperatureMax?[index];
-        LowTemp = data.TemperatureMin?[index];
+        LowTemp = data.TemperatureMin is not null && index < data.TemperatureMin.Length
+            ? data.TemperatureMin[index]
+            : LowTemp;
+        HighTemp = data.TemperatureMax is not null && index < data.TemperatureMax.Length
+            ? data.TemperatureMax[index]
+            : HighTemp;
 
         // Sunrise and Sunset
-        Sunrise = data.Sunrise?[index];
-        Sunset = data.Sunset?[index];
+        Sunrise = data.Sunrise is not null && index < data.Sunrise.Length
+            ? data.Sunrise[index]
+            : Sunrise;
+        Sunset = data.Sunset is not null && index < data.Sunset.Length
+            ? data.Sunset[index]
+            : Sunset;
 
         // Durations
-        DaylightDuration = data.DaylightDuration?[index];
-        SunshineDuration = data.SunshineDuration?[index];
+        DaylightDuration = data.DaylightDuration is not null && index < data.DaylightDuration.Length
+            ? data.DaylightDuration[index]
+            : DaylightDuration;
+        SunshineDuration = data.SunshineDuration is not null && index < data.SunshineDuration.Length
+            ? data.SunshineDuration[index]
+            : SunshineDuration;
 
         // Precipitation 
-        RainSum = data.RainSum?[index];
-        ShowersSum = data.ShowersSum?[index];
-        SnowfallSum = data.SnowfallSum?[index];
-        PrecipitationSum = data.PrecipitationSum?[index];
-        PrecipitationHours = data.PrecipitationHours?[index];
-        PrecipitationProbability = data.PrecipitationProbabilityMax?[index];
+        RainSum = data.RainSum is not null && index < data.RainSum.Length
+            ? data.RainSum[index]
+            : RainSum;
+        ShowersSum = data.ShowersSum is not null && index < data.ShowersSum.Length
+            ? data.ShowersSum[index]
+            : ShowersSum;
+        SnowfallSum = data.SnowfallSum is not null && index < data.SnowfallSum.Length
+            ? data.SnowfallSum[index]
+            : SnowfallSum;
+        PrecipitationSum = data.PrecipitationSum is not null && index < data.PrecipitationSum.Length
+            ? data.PrecipitationSum[index]
+            : PrecipitationSum;
+        PrecipitationHours = data.PrecipitationHours is not null && index < data.PrecipitationHours.Length
+            ? data.PrecipitationHours[index]
+            : PrecipitationHours;
+        PrecipitationProbability = data.PrecipitationProbabilityMax is not null && index < data.PrecipitationProbabilityMax.Length
+            ? data.PrecipitationProbabilityMax[index]
+            : PrecipitationProbability;
 
         // Wind
-        WindSpeedMax = data.WindSpeedMax?[index];
-        WindGustMax = data.WindGustsMax?[index];
-
-        // UV Index
-        UVIndexMax = data.UVIndexMax?[index];
+        WindSpeedMax = data.WindSpeedMax is not null && index < data.WindSpeedMax.Length
+            ? data.WindSpeedMax[index]
+            : WindSpeedMax;
+        WindGustMax = data.WindGustsMax is not null && index < data.WindGustsMax.Length
+            ? data.WindGustsMax[index]
+            : WindGustMax;
 
         // Determine if this is the current day.
         IsCurrent = dateValue == nowValue;

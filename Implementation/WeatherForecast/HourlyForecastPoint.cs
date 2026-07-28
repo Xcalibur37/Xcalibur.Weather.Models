@@ -156,6 +156,24 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
         /// </value>
         public double? WindGust { get; set; }
 
+
+        /// <summary>
+        /// Gets or sets the soil moisture9to27cm.
+        /// </summary>
+        /// <value>
+        /// The soil moisture9to27cm.
+        /// </value>
+        public double? SoilMoisture9to27cm { get; set; }
+
+
+        /// <summary>
+        /// Gets or sets the soil moisture27to81cm.
+        /// </summary>
+        /// <value>
+        /// The soil moisture27to81cm.
+        /// </value>
+        public double? SoilMoisture27to81cm { get; set; }
+
         /// <summary>
         /// Gets or sets the uv index maximum.
         /// </summary>
@@ -200,7 +218,7 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
         /// <param name="data">The data.</param>
         /// <param name="index">The index.</param>
         /// <param name="isCurrent">if set to <c>true</c> [is current].</param>
-        private void Map(HourlyWeatherModel? data, int index, bool isCurrent = false)
+        public void Map(HourlyWeatherModel? data, int index, bool isCurrent = false)
         {
             // Validate index bounds for primary time array
             if (data?.Time is null || index < 0 || index >= data.Time.Length) return;
@@ -213,79 +231,87 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
             // Weather codes
             WeatherCode = data.WeatherCodes is not null && index < data.WeatherCodes.Length 
                 ? data.WeatherCodes[index] 
-                : null;
+                : WeatherCode;
 
             // Temp starts in Celsius by default.
             Temperature = data.Temperature2m is not null && index < data.Temperature2m.Length 
                 ? data.Temperature2m[index] 
-                : null;
+                : Temperature;
             ApparentTemperature = data.ApparentTemperature is not null && index < data.ApparentTemperature.Length 
                 ? data.ApparentTemperature[index] 
-                : null;
+                : ApparentTemperature;
 
             // Humidity
             RelativeHumidity = data.RelativeHumidity2m is not null && index < data.RelativeHumidity2m.Length 
                 ? data.RelativeHumidity2m[index] 
-                : null;
+                : RelativeHumidity;
 
             // Dew Point
             DewPoint = data.DewPoint2m is not null && index < data.DewPoint2m.Length 
                 ? data.DewPoint2m[index] 
-                : null;
+                : DewPoint;
 
             // Precipitation
             PrecipitationProbability = data.PrecipitationProbability is not null && index < data.PrecipitationProbability.Length 
                 ? data.PrecipitationProbability[index] 
-                : null;
+                : PrecipitationProbability;
             Precipitation = data.Precipitation is not null && index < data.Precipitation.Length 
                 ? data.Precipitation[index] 
-                : null;
+                : Precipitation;
             Rain = data.Rain is not null && index < data.Rain.Length 
                 ? data.Rain[index] 
-                : null;
+                : Rain;
             Showers = data.Showers is not null && index < data.Showers.Length 
                 ? data.Showers[index] 
-                : null;
+                : Showers;
             Snowfall = data.Snowfall is not null && index < data.Snowfall.Length 
                 ? data.Snowfall[index] 
-                : null;
+                : Snowfall;
             SnowDepth = data.SnowDepth is not null && index < data.SnowDepth.Length 
                 ? data.SnowDepth[index] 
-                : null;
+                : SnowDepth;
 
             // Pressure
             PressureMsl = data.PressureMsl is not null && index < data.PressureMsl.Length 
                 ? data.PressureMsl[index] 
-                : null;
+                : PressureMsl;
             SurfacePressure = data.SurfacePressure is not null && index < data.SurfacePressure.Length 
                 ? data.SurfacePressure[index] 
-                : null;
+                : SurfacePressure;
 
             // Cloud Cover
             CloudCover = data.CloudCover is not null && index < data.CloudCover.Length 
                 ? data.CloudCover[index] 
-                : null;
+                : CloudCover;
 
             // Visibility
             Visibility = data.Visibility is not null && index < data.Visibility.Length 
                 ? data.Visibility[index] 
-                : null;
+                : Visibility;
 
             // Wind
             WindSpeed = data.WindSpeed10m is not null && index < data.WindSpeed10m.Length 
                 ? data.WindSpeed10m[index] 
-                : null;
+                : WindSpeed;
             WindDirection = data.WindDirection10m is not null && index < data.WindDirection10m.Length 
                 ? data.WindDirection10m[index] 
-                : null;
+                : WindDirection;
             WindGust = data.WindGusts10m is not null && index < data.WindGusts10m.Length 
                 ? data.WindGusts10m[index] 
-                : null;
+                : WindGust;
+
+            // Soil Moisture
+            SoilMoisture9to27cm = data.SoilMoisture9to27cm is not null && index < data.SoilMoisture9to27cm.Length 
+                ? data.SoilMoisture9to27cm[index] 
+                : SoilMoisture9to27cm;
+            SoilMoisture27to81cm = data.SoilMoisture27to81cm is not null && index < data.SoilMoisture27to81cm.Length 
+                ? data.SoilMoisture27to81cm[index] 
+                : SoilMoisture27to81cm;
 
             // UV Index
             UVIndex = data.UVIndex is not null && index < data.UVIndex.Length 
                 ? data.UVIndex[index] 
-                : null;
+                : UVIndex;
 
             // Is Day Time
             IsDayTime = data.IsDay is not null && index < data.IsDay.Length && data.IsDay[index] == 1;

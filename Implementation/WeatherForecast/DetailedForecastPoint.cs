@@ -145,7 +145,7 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
         /// Maps the specified data.
         /// </summary>
         /// <param name="data">The data.</param>
-        private void Map(CurrentWeatherModel? data)
+        public void Map(CurrentWeatherModel? data)
         {
             if (data is null) return;
 
@@ -158,29 +158,29 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
             DateObject = localDate;
 
             // Weather codes
-            WeatherCode = data.WeatherCode;
+            WeatherCode = data.WeatherCode ?? WeatherCode;
             
             // Temp starts in Celsius by default.
-            Temperature = data.Temperature;
-            ApparentTemperature = data.ApparentTemperature;
+            Temperature = data.Temperature ?? Temperature;
+            ApparentTemperature = data.ApparentTemperature ?? ApparentTemperature;
 
             // Precipitation
-            Precipitation = data.Precipitation;
-            Rain = data.Rain;
-            Showers = data.Showers;
-            Snowfall = data.Snowfall;
+            Precipitation = data.Precipitation ?? Precipitation;
+            Rain = data.Rain ?? Rain;
+            Showers = data.Showers ?? Showers;
+            Snowfall = data.Snowfall ?? Snowfall;
 
             // Pressure
-            PressureMsl = data.PressureMsl;
-            SurfacePressure = data.SurfacePressure;
+            PressureMsl = data.PressureMsl ?? PressureMsl;
+            SurfacePressure = data.SurfacePressure ?? SurfacePressure;
 
             // Wind
-            WindSpeed = data.WindSpeed;
-            WindGust = data.WindGust;
-            WindDirection = data.WindDirection;
+            WindSpeed = data.WindSpeed ?? WindSpeed;
+            WindGust = data.WindGust ?? WindGust;
+            WindDirection = data.WindDirection ?? WindDirection;
 
             // Humidity
-            RelativeHumidity = data.RelativeHumidity;
+            RelativeHumidity = data.RelativeHumidity ?? RelativeHumidity;
 
             // Is Day Time
             IsDayTime = data.IsDay == 1;

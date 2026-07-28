@@ -38,23 +38,6 @@ public enum TemperatureUnits
 /// <summary>
 /// 
 /// </summary>
-public enum SoilMoistureUnits
-{
-    /// <summary>
-    /// The percent
-    /// </summary>
-    [Description("%")]
-    Percent,
-    /// <summary>
-    /// The index
-    /// </summary>
-    [Description("index")]
-    Index
-}
-
-/// <summary>
-/// 
-/// </summary>
 public enum TimeFormatUnits
 {
     /// <summary>
