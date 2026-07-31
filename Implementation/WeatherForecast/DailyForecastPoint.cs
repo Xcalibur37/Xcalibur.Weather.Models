@@ -115,7 +115,23 @@ public class DailyForecastPoint : BaseForecastPoint
     /// The precipitation hours.
     /// </value>
     public double? PrecipitationHours { get; set; }
-    
+
+    /// <summary>
+    /// Gets or sets the relative humidity minimum.
+    /// </summary>
+    /// <value>
+    /// The relative humidity minimum.
+    /// </value>
+    public double? RelativeHumidityMin { get; set; }
+
+    /// <summary>
+    /// Gets or sets the relative humidity maximum.
+    /// </summary>
+    /// <value>
+    /// The relative humidity maximum.
+    /// </value>
+    public double? RelativeHumidityMax { get; set; }
+
     /// <summary>
     /// Gets or sets the wind speed10m maximum.
     /// </summary>
@@ -224,6 +240,14 @@ public class DailyForecastPoint : BaseForecastPoint
         PrecipitationProbability = data.PrecipitationProbabilityMax is not null && index < data.PrecipitationProbabilityMax.Length
             ? data.PrecipitationProbabilityMax[index]
             : PrecipitationProbability;
+
+        // Relative Humidity
+        RelativeHumidityMin = data.RelativeHumidityMin is not null && index < data.RelativeHumidityMin.Length
+            ? data.RelativeHumidityMin[index]
+            : RelativeHumidityMin;
+        RelativeHumidityMax = data.RelativeHumidityMax is not null && index < data.RelativeHumidityMax.Length
+            ? data.RelativeHumidityMax[index]
+            : RelativeHumidityMax;
 
         // Wind
         WindSpeedMax = data.WindSpeedMax is not null && index < data.WindSpeedMax.Length

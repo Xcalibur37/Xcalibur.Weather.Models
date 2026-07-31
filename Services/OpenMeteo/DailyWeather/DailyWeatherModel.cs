@@ -118,6 +118,24 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather
         public double?[]? PrecipitationProbabilityMax { get; set; }
 
         /// <summary>
+        /// Gets or sets the relative humidity minimum.
+        /// </summary>
+        /// <value>
+        /// The relative humidity minimum.
+        /// </value>
+        [JsonPropertyName("relative_humidity_2m_min")]
+        public double?[]? RelativeHumidityMin { get; set; }
+
+        /// <summary>
+        /// Gets or sets the relative humidity maximum.
+        /// </summary>
+        /// <value>
+        /// The relative humidity maximum.
+        /// </value>
+        [JsonPropertyName("relative_humidity_2m_max")]
+        public double?[]? RelativeHumidityMax { get; set; }
+
+        /// <summary>
         /// Gets or sets the wind speed maximum.
         /// </summary>
         /// <value>

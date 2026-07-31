@@ -118,7 +118,7 @@ The library includes DTOs for the following providers:
 ## Technology
 
 - **Target Framework**: .NET 10
-- **Current Package Version**: 1.0.14
+- **Current Package Version**: 1.0.18
 - **Dependencies**:
   - Xcalibur.Extensions.MVVM.V2 (v1.0.6)
 - **Features**:
@@ -146,7 +146,7 @@ Install-Package Xcalibur.Weather.Models
 Or add to your project file:
 
 ```xml
-<PackageReference Include="Xcalibur.Weather.Models" Version="1.0.14" />
+<PackageReference Include="Xcalibur.Weather.Models" Version="1.0.18" />
 ```
 
 ## Use Cases
@@ -195,6 +195,16 @@ Xcalibur.Weather.Models/
 
 ## Latest Updates
 
+### v1.0.18
+- Several improvements and bug fixes
+- Enhanced stability and reliability
+
+### v1.0.17
+- Minor updates and refinements
+
+### v1.0.16
+- Additional bug fixes and improvements
+
 ### v1.0.15
 - **Bug Fixes**: Added comprehensive index out of range protections
   - `HourlyForecastPoint.Map` now validates all array indices before access
@@ -202,6 +212,9 @@ Xcalibur.Weather.Models/
   - Safe handling of mismatched array lengths in API responses
   - Properties gracefully default to `null` when data unavailable
 - Improved robustness for partial or malformed API responses
+
+### v1.0.14
+- Updated dependencies and maintenance updates
 
 ### v1.0.13
 - Additional improvements and refinements
