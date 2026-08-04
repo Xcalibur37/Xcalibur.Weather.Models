@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using Xcalibur.Weather.Models.Helpers;
 using Xcalibur.Weather.Models.Services.OpenMeteo.CurrentAirQuality;
+using Xcalibur.Weather.Models.Services.OpenMeteo.HourlyAirQuality;
 
 namespace Xcalibur.Weather.Models.Implementation.AirQuality
 {
@@ -20,12 +21,28 @@ namespace Xcalibur.Weather.Models.Implementation.AirQuality
         public string? Time { get; set; }
 
         /// <summary>
+        /// Gets or sets the date object.
+        /// </summary>
+        /// <value>
+        /// The date object.
+        /// </value>
+        public DateTime? DateObject { get; set; }
+
+        /// <summary>
         /// Gets or sets the interval.
         /// </summary>
         /// <value>
         /// The interval.
         /// </value>
         public int Interval { get; set; }
+
+        /// <summary>
+        /// Gets or sets the is current date.
+        /// </summary>
+        /// <value>
+        /// The is current date.
+        /// </value>
+        public bool IsCurrent { get; set; } = false;
 
         #region US Air Quality Index (AQI) Properties
 
@@ -264,6 +281,18 @@ namespace Xcalibur.Weather.Models.Implementation.AirQuality
             Map(data);
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AirQualityPoint"/> class.
+        /// </summary>
+        /// <param name="data">The data.</param>
+        /// <param name="index">The index.</param>
+        /// <param name="isCurrent">if set to <c>true</c> [is current].</param>
+        public AirQualityPoint(HourlyAirQualityModel? data = null, int index = 0, bool isCurrent = false)
+        {
+            if (data is null) return;
+            Map(data, index, isCurrent);
+        }
+
         #endregion
 
         #region Methods
@@ -302,6 +331,89 @@ namespace Xcalibur.Weather.Models.Implementation.AirQuality
             NitrogenDioxide = data.NitrogenDioxide;
             SulphurDioxide = data.SulphurDioxide;
             Ozone = data.Ozone;
+        }
+
+        /// <summary>
+        /// Maps the specified data for hourly data models
+        /// </summary>
+        /// <param name="data">The data.</param>
+        /// <param name="index">The index.</param>
+        /// <param name="isCurrent">if set to <c>true</c> [is current].</param>
+        private void Map(HourlyAirQualityModel? data, int index, bool isCurrent = false)
+        {
+            if (data is null) return;
+            Time = data.Time[index];
+
+            // Map data to forecast point
+            var dateValue = data.Time[index];
+            DateObject = DateTime.Parse(dateValue!);
+
+            // US Air Quality Index (AQI)
+            UsAqi = data.US_Aqi is not null && index < data.US_Aqi.Length 
+                ? data.US_Aqi[index] 
+                : UsAqi;
+            
+            UsPm25 = data.US_Pm2_5 is not null && index < data.US_Pm2_5.Length
+                ? data.US_Pm2_5[index]
+                : UsPm25;
+            UsPm10 = data.US_Pm10 is not null && index < data.US_Pm10.Length
+                ? data.US_Pm10[index]
+                : UsPm10;
+            UsNitrogenDioxide = data.US_NitrogenDioxide is not null && index < data.US_NitrogenDioxide.Length
+                ? data.US_NitrogenDioxide[index]
+                : UsNitrogenDioxide;
+            UsOzone = data.US_Ozone is not null && index < data.US_Ozone.Length
+                ? data.US_Ozone[index]
+                : UsOzone;
+            UsSulphurDioxide = data.US_SulphurDioxide is not null && index < data.US_SulphurDioxide.Length
+                ? data.US_SulphurDioxide[index]
+                : UsSulphurDioxide;
+            UsCarbonMonoxide = data.US_CarbonMonoxide is not null && index < data.US_CarbonMonoxide.Length
+                ? data.US_CarbonMonoxide[index]
+                : UsCarbonMonoxide;
+
+            // EU Air Quality Index (AQI)
+            EuAqi = data.EU_Aqi is not null && index < data.EU_Aqi.Length
+                ? data.EU_Aqi[index]
+                : EuAqi;
+            EuPm25 = data.EU_Pm2_5 is not null && index < data.EU_Pm2_5.Length
+                ? data.EU_Pm2_5[index]
+                : EuPm25;
+            EuPm10 = data.EU_Pm10 is not null && index < data.EU_Pm10.Length
+                ? data.EU_Pm10[index]
+                : EuPm10;
+            EuNitrogenDioxide = data.EU_NitrogenDioxide is not null && index < data.EU_NitrogenDioxide.Length
+                ? data.EU_NitrogenDioxide[index]
+                : EuNitrogenDioxide;
+            EuOzone = data.EU_Ozone is not null && index < data.EU_Ozone.Length
+                ? data.EU_Ozone[index]
+                : EuOzone;
+            EuSulphurDioxide = data.EU_SulphurDioxide is not null && index < data.EU_SulphurDioxide.Length
+                ? data.EU_SulphurDioxide[index]
+                : EuSulphurDioxide;
+
+            // // General
+            Pm10 = data.Pm10 is not null && index < data.Pm10.Length
+                ? data.Pm10[index]
+                : Pm10;
+            CarbonMonoxide = data.CarbonMonoxide is not null && index < data.CarbonMonoxide.Length
+                ? data.CarbonMonoxide[index]
+                : CarbonMonoxide;
+            Pm25 = data.Pm2_5 is not null && index < data.Pm2_5.Length
+                ? data.Pm2_5[index]
+                : Pm25;
+            NitrogenDioxide = data.NitrogenDioxide is not null && index < data.NitrogenDioxide.Length
+                ? data.NitrogenDioxide[index]
+                : NitrogenDioxide;
+            SulphurDioxide = data.SulphurDioxide is not null && index < data.SulphurDioxide.Length
+                ? data.SulphurDioxide[index]
+                : SulphurDioxide;
+            Ozone = data.Ozone is not null && index < data.Ozone.Length
+                ? data.Ozone[index]
+                : Ozone;
+
+            // Is Current
+            IsCurrent = isCurrent;
         }
 
         #endregion

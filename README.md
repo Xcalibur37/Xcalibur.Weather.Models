@@ -118,7 +118,7 @@ The library includes DTOs for the following providers:
 ## Technology
 
 - **Target Framework**: .NET 10
-- **Current Package Version**: 1.0.20
+- **Current Package Version**: 1.0.21
 - **Dependencies**:
   - Xcalibur.Extensions.MVVM.V2 (v1.0.6)
 - **Features**:
@@ -146,7 +146,7 @@ Install-Package Xcalibur.Weather.Models
 Or add to your project file:
 
 ```xml
-<PackageReference Include="Xcalibur.Weather.Models" Version="1.0.20" />
+<PackageReference Include="Xcalibur.Weather.Models" Version="1.0.21" />
 ```
 
 ## Use Cases
@@ -195,7 +195,7 @@ Xcalibur.Weather.Models/
 
 ## Latest Updates
 
-### v1.0.20
+### v1.0.21
 - **AQI Enhancements**: Updated air quality index calculations to support both US and European metrics
   - Added support for US AQI (Air Quality Index) standards
   - Added support for European CAQI (Common Air Quality Index) standards

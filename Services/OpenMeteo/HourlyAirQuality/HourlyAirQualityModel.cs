@@ -6,6 +6,7 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.HourlyAirQuality
     /// <summary>
     /// Hourly air quality arrays (times and parallel value arrays).
     /// </summary>
+    /// <seealso cref="Xcalibur.Weather.Models.Services.OpenMeteo.Base.BaseModel" />
     /// <seealso cref="BaseModel" />
     public class HourlyAirQualityModel : BaseModel
     {
