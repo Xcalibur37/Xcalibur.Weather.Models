@@ -6,17 +6,8 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.CurrentAirQuality
     /// <summary>
     /// Air Quality Response.
     /// </summary>
-    public class AirQualityResponse : BaseResponse
+    public class CurrentAirQualityResponse : BaseResponse
     {
-        /// <summary>
-        /// Gets or sets the current units.
-        /// </summary>
-        /// <value>
-        /// The current units.
-        /// </value>
-        [JsonPropertyName("current_units")]
-        public AirQualityUnits? CurrentUnits { get; set; }
-
         /// <summary>
         /// Gets or sets the current.
         /// </summary>
@@ -24,6 +15,6 @@ namespace Xcalibur.Weather.Models.Services.OpenMeteo.CurrentAirQuality
         /// The current.
         /// </value>
         [JsonPropertyName("current")]
-        public AirQualityModel? Current { get; set; }
+        public CurrentAirQualityModel? Current { get; set; }
     }
 }
