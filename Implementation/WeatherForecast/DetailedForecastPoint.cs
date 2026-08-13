@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using Xcalibur.Weather.Models.Implementation.Base;
 using Xcalibur.Weather.Models.Services.OpenMeteo.CurrentWeather;
 
 namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
@@ -132,9 +131,10 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
         /// Initializes a new instance of the <see cref="DetailedForecastPoint" /> class.
         /// </summary>
         /// <param name="data">The data.</param>
-        public DetailedForecastPoint(CurrentWeatherModel data)
+        /// <param name="timeZone">The time zone.</param>
+        public DetailedForecastPoint(CurrentWeatherModel data, string? timeZone = null)
         {
-            Map(data);
+            Map(data, timeZone);
         }
 
         #endregion
@@ -145,7 +145,8 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
         /// Maps the specified data.
         /// </summary>
         /// <param name="data">The data.</param>
-        public void Map(CurrentWeatherModel? data)
+        /// <param name="timeZone">The time zone.</param>
+        public void Map(CurrentWeatherModel? data, string? timeZone = null)
         {
             if (data is null) return;
 
@@ -156,6 +157,7 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
             // Map data to forecast point
             DateValue = dateValue;
             DateObject = localDate;
+            TimeZone = timeZone ?? null;
 
             // Weather codes
             WeatherCode = data.WeatherCode ?? WeatherCode;

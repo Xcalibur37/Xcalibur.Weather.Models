@@ -41,7 +41,7 @@ A .NET 10 model library for weather, air quality, geocoding, astronomy, pollen, 
 - **CurrentForecastPoint**: Real-time conditions including temperature, humidity, apparent temperature, precipitation, wind, and related metrics
 - **HourlyForecastPoint**: Hourly forecast data for temperature, dew point, humidity, precipitation, wind, and cloud coverage
 - **DailyForecastPoint**: Daily forecast summaries including high/low temperatures, precipitation probability, and daily conditions
-- **AirQualityPoint**: Air quality measurements and AQI-oriented values for display and analysis
+- **AirQualityPoint**: Air quality measurements with support for both US AQI and European AQI values, details, and pollutant metrics for display and analysis
 - **SunMoonPoint**: Sun and moon-related data for astronomy and daylight features
 - **AddressLocationModel**: Application-facing location model for resolved addresses and coordinates
 - **PrecipitationTile** and **DoubleRange**: Supporting models for precipitation display and value ranges
@@ -70,7 +70,7 @@ The library includes DTOs for the following providers:
 
 ### Utilities and Preferences
 
-- **AqiValueHelper**: Maps AQI values to readable descriptions and health guidance
+- **AqiValueHelper**: Maps both US AQI and European AQI values to readable descriptions and health guidance
 - **SecurityHelper**: Shared security-oriented helper functionality
 - **Preferences enums**: Theme, temperature, soil moisture, time format, and distance units
 
@@ -118,7 +118,7 @@ The library includes DTOs for the following providers:
 ## Technology
 
 - **Target Framework**: .NET 10
-- **Current Package Version**: 1.0.21
+- **Current Package Version**: 1.1.0
 - **Dependencies**:
   - Xcalibur.Extensions.MVVM.V2 (v1.0.6)
 - **Features**:
@@ -146,7 +146,7 @@ Install-Package Xcalibur.Weather.Models
 Or add to your project file:
 
 ```xml
-<PackageReference Include="Xcalibur.Weather.Models" Version="1.0.21" />
+<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.0" />
 ```
 
 ## Use Cases
@@ -195,15 +195,22 @@ Xcalibur.Weather.Models/
 
 ## Latest Updates
 
-### v1.0.21
+### v1.1.0
+- Added `HourlyAirQualityModel` support to `AirQualityPoint` constructor and mapping logic
+- Improved compatibility for hourly air quality model consumption in app-facing models
+
+### v1.0.20
 - **AQI Enhancements**: Updated air quality index calculations to support both US and European metrics
   - Added support for US AQI (Air Quality Index) standards
   - Added support for European CAQI (Common Air Quality Index) standards
+  - Added AQI descriptions and detail handling for both regional models
   - Improved flexibility for regional air quality reporting
 - Enhanced air quality data model compatibility
 
 ### v1.0.19
-- Minor improvements and bug fixes
+- Added relative humidity minimum and maximum values to daily forecast models
+- Restored `DelegatingHandlerStub` testing utility
+- Included several maintenance fixes and reliability improvements
 
 ### v1.0.18
 - Several improvements and bug fixes

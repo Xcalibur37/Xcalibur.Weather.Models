@@ -234,6 +234,14 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
         /// </value>
         public DateTime? Sent { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether [show time range].
+        /// </summary>
+        /// <value>
+        ///   <c>true</c> if [show time range]; otherwise, <c>false</c>.
+        /// </value>
+        public bool ShowTimeRange { get; private set; }
+
         #endregion
 
         #region Constructors
@@ -302,6 +310,9 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
                 ExpirationTime = expiry;
                 Expires = expiry;
             }
+
+            // Determine if the time range should be shown
+            ShowTimeRange = Effective is not null || Ends is not null;
         }
 
         #endregion

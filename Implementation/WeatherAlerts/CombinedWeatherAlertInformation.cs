@@ -179,11 +179,17 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
 
         /// <summary>
         /// Maps GDACS data to combined alert items.
+        /// Only includes disasters within 100km of the user's location.
         /// </summary>
         /// <param name="data">The GDACS response data.</param>
         private void MapGdacs(GdacsAlertsResponse? data)
         {
             if (data?.Features is not { Count: > 0 }) return;
+            if (!Latitude.HasValue || !Longitude.HasValue) return;
+
+            const double maxDistanceKm = 100.0;
+            var userLat = Latitude.Value;
+            var userLon = Longitude.Value;
 
             // Add GDACS as a data source
             DataSources.Add("GDACS");
@@ -191,10 +197,20 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
             // Map each GDACS feature to a WeatherAlertItem
             foreach (var props in data.Features.Select(x => x.Properties).OfType<GdacsEventResponse>())
             {
+                // Skip if no coordinates available
+                if (!props.Latitude.HasValue || !props.Longitude.HasValue) continue;
+
+                // Calculate distance from user's location
+                var distance = CalculateDistanceKm(
+                    userLat, userLon, props.Latitude.Value, props.Longitude.Value);
+
+                // Only include disasters within 100km
+                if (distance > maxDistanceKm) continue;
+
                 // Map the GDACS feature properties to a WeatherAlertItem
                 Alerts.Add(new WeatherAlertItem
                 {
-                    Id = props.EventId,
+                    Id = props.EventIdString,
                     Source = "GDACS",
                     Event = AlertMapper.MapEventType(props.EventType),
                     Headline = props.EventName,
@@ -329,11 +345,18 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
 
         /// <summary>
         /// Maps EMSC earthquake data to combined alert items.
+        /// Only includes earthquakes within 50km of the user's location.
+        /// Filters out Minor severity earthquakes.
         /// </summary>
         /// <param name="data">The EMSC response data.</param>
         private void MapEmsc(EmscAlertsResponse? data)
         {
             if (data?.Features is not { Count: > 0 }) return;
+            if (!Latitude.HasValue || !Longitude.HasValue) return;
+
+            const double maxDistanceKm = 50.0;
+            var userLat = Latitude.Value;
+            var userLon = Longitude.Value;
 
             // Add EMSC as a data source
             DataSources.Add("EMSC");
@@ -342,7 +365,21 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
             foreach (var feature in data.Features)
             {
                 if (feature.Properties is null) continue;
+                if (feature.Geometry?.Coordinates is not { Count: >= 2 }) continue;
+
                 var props = feature.Properties;
+                var eqLon = feature.Geometry.Coordinates[0];
+                var eqLat = feature.Geometry.Coordinates[1];
+
+                // Calculate distance from user's location using Haversine formula
+                var distance = CalculateDistanceKm(userLat, userLon, eqLat, eqLon);
+
+                // Only include earthquakes within 50km
+                if (distance > maxDistanceKm) continue;
+
+                // Check severity - skip Minor earthquakes
+                var severity = MapMagnitudeToSeverity(props.Magnitude);
+                if (severity == AlertSeverity.Minor) continue;
 
                 // Map the EMSC earthquake properties to a WeatherAlertItem
                 Alerts.Add(new WeatherAlertItem
@@ -352,7 +389,7 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
                     Event = AlertEventType.Earthquake,
                     Headline = $"Magnitude {props.Magnitude:F1} earthquake - {props.Region}",
                     Description = $"Magnitude {props.Magnitude:F1} {props.MagnitudeType} earthquake at depth {props.Depth:F1} km in {props.Region}.",
-                    Severity = MapMagnitudeToSeverity(props.Magnitude),
+                    Severity = severity,
                     Urgency = AlertUrgency.Past,
                     Certainty = AlertCertainty.Observed,
                     Category = AlertCategory.Geo,
@@ -436,5 +473,44 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
             !string.IsNullOrWhiteSpace(dateTimeString) && DateTime.TryParse(dateTimeString, CultureInfo.InvariantCulture, DateTimeStyles.None, out var result)
                 ? result
                 : null;
+
+        #region Calculations
+
+        /// <summary>
+        /// Calculates the great-circle distance between two points on Earth using the Haversine formula.
+        /// </summary>
+        /// <param name="lat1">Latitude of first point in decimal degrees.</param>
+        /// <param name="lon1">Longitude of first point in decimal degrees.</param>
+        /// <param name="lat2">Latitude of second point in decimal degrees.</param>
+        /// <param name="lon2">Longitude of second point in decimal degrees.</param>
+        /// <returns>Distance in kilometers.</returns>
+        private static double CalculateDistanceKm(double lat1, double lon1, double lat2, double lon2)
+        {
+            const double earthRadiusKm = 6371.0;
+
+            // Convert degrees to radians
+            var dLat = DegreesToRadians(lat2 - lat1);
+            var dLon = DegreesToRadians(lon2 - lon1);
+
+            // Haversine formula
+            var a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
+                    Math.Cos(DegreesToRadians(lat1)) * Math.Cos(DegreesToRadians(lat2)) *
+                    Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
+
+            // Calculate the great-circle distance
+            var c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+
+            // Distance in kilometers
+            return earthRadiusKm * c;
+        }
+
+        /// <summary>
+        /// Converts degrees to radians.
+        /// </summary>
+        /// <param name="degrees">The angle in degrees.</param>
+        /// <returns>The angle in radians.</returns>
+        private static double DegreesToRadians(double degrees) => degrees * Math.PI / 180.0;
+
+        #endregion
     }
 }

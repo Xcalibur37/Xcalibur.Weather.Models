@@ -21,6 +21,14 @@ namespace Xcalibur.Weather.Models.Implementation.AirQuality
         public string? Time { get; set; }
 
         /// <summary>
+        /// Gets or sets the time zone.
+        /// </summary>
+        /// <value>
+        /// The time zone.
+        /// </value>
+        public string? TimeZone { get; set; }
+
+        /// <summary>
         /// Gets or sets the date object.
         /// </summary>
         /// <value>
@@ -275,22 +283,24 @@ namespace Xcalibur.Weather.Models.Implementation.AirQuality
         /// Initializes a new instance of the <see cref="AirQualityPoint" /> class.
         /// </summary>
         /// <param name="data">The data.</param>
-        public AirQualityPoint(CurrentAirQualityModel? data = null)
+        /// <param name="timeZone">The time zone.</param>
+        public AirQualityPoint(CurrentAirQualityModel? data = null, string? timeZone = null)
         {
             if (data is null) return;
-            Map(data);
+            Map(data, timeZone);
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AirQualityPoint"/> class.
+        /// Initializes a new instance of the <see cref="AirQualityPoint" /> class.
         /// </summary>
         /// <param name="data">The data.</param>
         /// <param name="index">The index.</param>
+        /// <param name="timeZone">The time zone.</param>
         /// <param name="isCurrent">if set to <c>true</c> [is current].</param>
-        public AirQualityPoint(HourlyAirQualityModel? data = null, int index = 0, bool isCurrent = false)
+        public AirQualityPoint(HourlyAirQualityModel? data = null, int index = 0, string? timeZone = null, bool isCurrent = false)
         {
             if (data is null) return;
-            Map(data, index, isCurrent);
+            Map(data, index, timeZone, isCurrent);
         }
 
         #endregion
@@ -301,10 +311,12 @@ namespace Xcalibur.Weather.Models.Implementation.AirQuality
         /// Maps the specified data.
         /// </summary>
         /// <param name="data">The data.</param>
-        private void Map(CurrentAirQualityModel? data)
+        /// <param name="timeZone">The time zone.</param>
+        private void Map(CurrentAirQualityModel? data, string? timeZone = null)
         {
             if (data is null) return;
             Time = data.Time;
+            TimeZone = timeZone ?? null;
             Interval = data.Interval;
 
             // US Air Quality Index (AQI)
@@ -338,21 +350,24 @@ namespace Xcalibur.Weather.Models.Implementation.AirQuality
         /// </summary>
         /// <param name="data">The data.</param>
         /// <param name="index">The index.</param>
+        /// <param name="">The .</param>
+        /// <param name="timeZone">The time zone.</param>
         /// <param name="isCurrent">if set to <c>true</c> [is current].</param>
-        private void Map(HourlyAirQualityModel? data, int index, bool isCurrent = false)
+        private void Map(HourlyAirQualityModel? data, int index, string? timeZone = null, bool isCurrent = false)
         {
             if (data is null) return;
             Time = data.Time[index];
-
+            TimeZone = timeZone ?? null;
+            
             // Map data to forecast point
             var dateValue = data.Time[index];
             DateObject = DateTime.Parse(dateValue!);
 
             // US Air Quality Index (AQI)
-            UsAqi = data.US_Aqi is not null && index < data.US_Aqi.Length 
-                ? data.US_Aqi[index] 
+            UsAqi = data.US_Aqi is not null && index < data.US_Aqi.Length
+                ? data.US_Aqi[index]
                 : UsAqi;
-            
+
             UsPm25 = data.US_Pm2_5 is not null && index < data.US_Pm2_5.Length
                 ? data.US_Pm2_5[index]
                 : UsPm25;

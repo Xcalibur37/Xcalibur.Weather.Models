@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Xcalibur.Weather.Models.Services.WeatherAlert.Gdacs
@@ -8,10 +9,21 @@ namespace Xcalibur.Weather.Models.Services.WeatherAlert.Gdacs
     public class GdacsEventResponse
     {
         /// <summary>
-        /// Gets or sets the event identifier.
+        /// Gets or sets the event identifier (can be number, string, or object in API response).
         /// </summary>
         [JsonPropertyName("eventid")]
-        public string? EventId { get; set; }
+        public JsonElement? EventId { get; set; }
+
+        /// <summary>
+        /// Gets the event ID as a string, regardless of the source type.
+        /// </summary>
+        [JsonIgnore]
+        public string? EventIdString => EventId?.ValueKind switch
+        {
+            JsonValueKind.String => EventId?.GetString(),
+            JsonValueKind.Number => EventId?.GetInt64().ToString(),
+            _ => null
+        };
 
         /// <summary>
         /// Gets or sets the event name/title.
@@ -98,10 +110,21 @@ namespace Xcalibur.Weather.Models.Services.WeatherAlert.Gdacs
         public double? Vulnerability { get; set; }
 
         /// <summary>
-        /// Gets or sets the episode ID.
+        /// Gets or sets the episode ID (can be number, string, or object in API response).
         /// </summary>
         [JsonPropertyName("episodeid")]
-        public string? EpisodeId { get; set; }
+        public JsonElement? EpisodeId { get; set; }
+
+        /// <summary>
+        /// Gets the episode ID as a string, regardless of the source type.
+        /// </summary>
+        [JsonIgnore]
+        public string? EpisodeIdString => EpisodeId?.ValueKind switch
+        {
+            JsonValueKind.String => EpisodeId?.GetString(),
+            JsonValueKind.Number => EpisodeId?.GetInt64().ToString(),
+            _ => null
+        };
 
         /// <summary>
         /// Gets or sets the event icon URL.
@@ -110,9 +133,33 @@ namespace Xcalibur.Weather.Models.Services.WeatherAlert.Gdacs
         public string? Icon { get; set; }
 
         /// <summary>
-        /// Gets or sets the event URL.
+        /// Gets or sets the event URLs (geometry, report, details).
         /// </summary>
         [JsonPropertyName("url")]
-        public string? Url { get; set; }
+        public GdacsEventUrls? Url { get; set; }
+    }
+
+    /// <summary>
+    /// Represents the URL collection for a GDACS event.
+    /// </summary>
+    public class GdacsEventUrls
+    {
+        /// <summary>
+        /// Gets or sets the geometry URL.
+        /// </summary>
+        [JsonPropertyName("geometry")]
+        public string? Geometry { get; set; }
+
+        /// <summary>
+        /// Gets or sets the report URL.
+        /// </summary>
+        [JsonPropertyName("report")]
+        public string? Report { get; set; }
+
+        /// <summary>
+        /// Gets or sets the details URL.
+        /// </summary>
+        [JsonPropertyName("details")]
+        public string? Details { get; set; }
     }
 }

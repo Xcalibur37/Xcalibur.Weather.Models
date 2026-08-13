@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using Xcalibur.Weather.Models.Implementation.Base;
 using Xcalibur.Weather.Models.Services.OpenMeteo.HourlyWeather;
 
 namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
@@ -201,11 +200,12 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
         /// </summary>
         /// <param name="data">The data.</param>
         /// <param name="index">The index.</param>
+        /// <param name="timeZone">The time zone.</param>
         /// <param name="isCurrent">if set to <c>true</c> [is current].</param>
-        public HourlyForecastPoint(HourlyWeatherModel? data = null, int index = 0, bool isCurrent = false)
+        public HourlyForecastPoint(HourlyWeatherModel? data = null, int index = 0, string? timeZone = null, bool isCurrent = false)
         {
             if (data is null) return;
-            Map(data, index, isCurrent);
+            Map(data, index, timeZone, isCurrent);
         }
 
         #endregion
@@ -217,8 +217,9 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
         /// </summary>
         /// <param name="data">The data.</param>
         /// <param name="index">The index.</param>
+        /// <param name="timeZone">The time zone.</param>
         /// <param name="isCurrent">if set to <c>true</c> [is current].</param>
-        public void Map(HourlyWeatherModel? data, int index, bool isCurrent = false)
+        public void Map(HourlyWeatherModel? data, int index, string? timeZone = null, bool isCurrent = false)
         {
             // Validate index bounds for primary time array
             if (data?.Time is null || index < 0 || index >= data.Time.Length) return;
@@ -227,91 +228,50 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
             var dateValue = data.Time[index];
             DateValue = dateValue;
             DateObject = DateTime.Parse(dateValue!);
+            TimeZone = timeZone ?? null;
 
             // Weather codes
-            WeatherCode = data.WeatherCodes is not null && index < data.WeatherCodes.Length 
-                ? data.WeatherCodes[index] 
-                : WeatherCode;
+            WeatherCode = GetValueAtIndex(data.WeatherCodes, index, WeatherCode);
 
-            // Temp starts in Celsius by default.
-            Temperature = data.Temperature2m is not null && index < data.Temperature2m.Length 
-                ? data.Temperature2m[index] 
-                : Temperature;
-            ApparentTemperature = data.ApparentTemperature is not null && index < data.ApparentTemperature.Length 
-                ? data.ApparentTemperature[index] 
-                : ApparentTemperature;
+            // Temperature - starts in Celsius by default
+            Temperature = GetValueAtIndex(data.Temperature2m, index, Temperature);
+            ApparentTemperature = GetValueAtIndex(data.ApparentTemperature, index, ApparentTemperature);
 
             // Humidity
-            RelativeHumidity = data.RelativeHumidity2m is not null && index < data.RelativeHumidity2m.Length 
-                ? data.RelativeHumidity2m[index] 
-                : RelativeHumidity;
+            RelativeHumidity = GetValueAtIndex(data.RelativeHumidity2m, index, RelativeHumidity);
 
             // Dew Point
-            DewPoint = data.DewPoint2m is not null && index < data.DewPoint2m.Length 
-                ? data.DewPoint2m[index] 
-                : DewPoint;
+            DewPoint = GetValueAtIndex(data.DewPoint2m, index, DewPoint);
 
             // Precipitation
-            PrecipitationProbability = data.PrecipitationProbability is not null && index < data.PrecipitationProbability.Length 
-                ? data.PrecipitationProbability[index] 
-                : PrecipitationProbability;
-            Precipitation = data.Precipitation is not null && index < data.Precipitation.Length 
-                ? data.Precipitation[index] 
-                : Precipitation;
-            Rain = data.Rain is not null && index < data.Rain.Length 
-                ? data.Rain[index] 
-                : Rain;
-            Showers = data.Showers is not null && index < data.Showers.Length 
-                ? data.Showers[index] 
-                : Showers;
-            Snowfall = data.Snowfall is not null && index < data.Snowfall.Length 
-                ? data.Snowfall[index] 
-                : Snowfall;
-            SnowDepth = data.SnowDepth is not null && index < data.SnowDepth.Length 
-                ? data.SnowDepth[index] 
-                : SnowDepth;
+            PrecipitationProbability = GetValueAtIndex(data.PrecipitationProbability, index, PrecipitationProbability);
+            Precipitation = GetValueAtIndex(data.Precipitation, index, Precipitation);
+            Rain = GetValueAtIndex(data.Rain, index, Rain);
+            Showers = GetValueAtIndex(data.Showers, index, Showers);
+            Snowfall = GetValueAtIndex(data.Snowfall, index, Snowfall);
+            SnowDepth = GetValueAtIndex(data.SnowDepth, index, SnowDepth);
 
             // Pressure
-            PressureMsl = data.PressureMsl is not null && index < data.PressureMsl.Length 
-                ? data.PressureMsl[index] 
-                : PressureMsl;
-            SurfacePressure = data.SurfacePressure is not null && index < data.SurfacePressure.Length 
-                ? data.SurfacePressure[index] 
-                : SurfacePressure;
+            PressureMsl = GetValueAtIndex(data.PressureMsl, index, PressureMsl);
+            SurfacePressure = GetValueAtIndex(data.SurfacePressure, index, SurfacePressure);
 
             // Cloud Cover
-            CloudCover = data.CloudCover is not null && index < data.CloudCover.Length 
-                ? data.CloudCover[index] 
-                : CloudCover;
+            CloudCover = GetValueAtIndex(data.CloudCover, index, CloudCover);
 
             // Visibility
-            Visibility = data.Visibility is not null && index < data.Visibility.Length 
-                ? data.Visibility[index] 
-                : Visibility;
+            Visibility = GetValueAtIndex(data.Visibility, index, Visibility);
 
             // Wind
-            WindSpeed = data.WindSpeed10m is not null && index < data.WindSpeed10m.Length 
-                ? data.WindSpeed10m[index] 
-                : WindSpeed;
-            WindDirection = data.WindDirection10m is not null && index < data.WindDirection10m.Length 
-                ? data.WindDirection10m[index] 
-                : WindDirection;
-            WindGust = data.WindGusts10m is not null && index < data.WindGusts10m.Length 
-                ? data.WindGusts10m[index] 
-                : WindGust;
+            WindSpeed = GetValueAtIndex(data.WindSpeed10m, index, WindSpeed);
+            WindDirection = GetValueAtIndex(data.WindDirection10m, index, WindDirection);
+            WindGust = GetValueAtIndex(data.WindGusts10m, index, WindGust);
 
             // Soil Moisture
-            SoilMoisture9to27cm = data.SoilMoisture9to27cm is not null && index < data.SoilMoisture9to27cm.Length 
-                ? data.SoilMoisture9to27cm[index] 
-                : SoilMoisture9to27cm;
-            SoilMoisture27to81cm = data.SoilMoisture27to81cm is not null && index < data.SoilMoisture27to81cm.Length 
-                ? data.SoilMoisture27to81cm[index] 
-                : SoilMoisture27to81cm;
+            SoilMoisture9to27cm = GetValueAtIndex(data.SoilMoisture9to27cm, index, SoilMoisture9to27cm);
+            SoilMoisture27to81cm = GetValueAtIndex(data.SoilMoisture27to81cm, index, SoilMoisture27to81cm);
 
             // UV Index
-            UVIndex = data.UVIndex is not null && index < data.UVIndex.Length 
-                ? data.UVIndex[index] 
-                : UVIndex;
+            UVIndex = GetValueAtIndex(data.UVIndex, index, UVIndex);
 
             // Is Day Time
             IsDayTime = data.IsDay is not null && index < data.IsDay.Length && data.IsDay[index] == 1;

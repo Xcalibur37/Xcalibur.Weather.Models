@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using Xcalibur.Weather.Models.Implementation.Base;
 using Xcalibur.Weather.Models.Services.OpenMeteo.DailyWeather;
 
 namespace Xcalibur.Weather.Models.Implementation.WeatherForecast;
@@ -167,10 +166,11 @@ public class DailyForecastPoint : BaseForecastPoint
     /// <param name="data">The data.</param>
     /// <param name="index">The index.</param>
     /// <param name="nowValue">The now value.</param>
-    public DailyForecastPoint(DailyWeatherModel? data = null, int index = 0, string? nowValue = null)
+    /// <param name="timeZone">The time zone.</param>
+    public DailyForecastPoint(DailyWeatherModel? data = null, int index = 0, string? nowValue = null, string? timeZone = null)
     {
         if (data is null) return;
-        Map(data, index, nowValue);
+        Map(data, index, nowValue, timeZone);
     }
 
     #endregion
@@ -183,79 +183,47 @@ public class DailyForecastPoint : BaseForecastPoint
     /// <param name="data">The data.</param>
     /// <param name="index">The i.</param>
     /// <param name="nowValue">The now value.</param>
-    public void Map(DailyWeatherModel? data, int index, string? nowValue = null)
+    /// <param name="timeZone">The time zone.</param>
+    public void Map(DailyWeatherModel? data, int index, string? nowValue = null, string? timeZone = null)
     {
-        if (data is null) return;
-        
+        if (data?.Time is null || index < 0 || index >= data.Time.Length) return;
+
         // Date
         var dateValue = data.Time[index];
         DateValue = dateValue;
         DateObject = DateOnly.Parse(dateValue!);
+        TimeZone = timeZone ?? null;
 
         // Weather codes
-        WeatherCode = data.WeatherCodes is not null && index < data.WeatherCodes.Length
-            ? data.WeatherCodes[index]
-            : WeatherCode;
+        WeatherCode = GetValueAtIndex(data.WeatherCodes, index, WeatherCode);
 
-        // Temp starts in Celsius by default.
-        LowTemp = data.TemperatureMin is not null && index < data.TemperatureMin.Length
-            ? data.TemperatureMin[index]
-            : LowTemp;
-        HighTemp = data.TemperatureMax is not null && index < data.TemperatureMax.Length
-            ? data.TemperatureMax[index]
-            : HighTemp;
+        // Temperature - starts in Celsius by default
+        LowTemp = GetValueAtIndex(data.TemperatureMin, index, LowTemp);
+        HighTemp = GetValueAtIndex(data.TemperatureMax, index, HighTemp);
 
         // Sunrise and Sunset
-        Sunrise = data.Sunrise is not null && index < data.Sunrise.Length
-            ? data.Sunrise[index]
-            : Sunrise;
-        Sunset = data.Sunset is not null && index < data.Sunset.Length
-            ? data.Sunset[index]
-            : Sunset;
+        Sunrise = GetValueAtIndex(data.Sunrise, index, Sunrise);
+        Sunset = GetValueAtIndex(data.Sunset, index, Sunset);
 
         // Durations
-        DaylightDuration = data.DaylightDuration is not null && index < data.DaylightDuration.Length
-            ? data.DaylightDuration[index]
-            : DaylightDuration;
-        SunshineDuration = data.SunshineDuration is not null && index < data.SunshineDuration.Length
-            ? data.SunshineDuration[index]
-            : SunshineDuration;
+        DaylightDuration = GetValueAtIndex(data.DaylightDuration, index, DaylightDuration);
+        SunshineDuration = GetValueAtIndex(data.SunshineDuration, index, SunshineDuration);
 
         // Precipitation 
-        RainSum = data.RainSum is not null && index < data.RainSum.Length
-            ? data.RainSum[index]
-            : RainSum;
-        ShowersSum = data.ShowersSum is not null && index < data.ShowersSum.Length
-            ? data.ShowersSum[index]
-            : ShowersSum;
-        SnowfallSum = data.SnowfallSum is not null && index < data.SnowfallSum.Length
-            ? data.SnowfallSum[index]
-            : SnowfallSum;
-        PrecipitationSum = data.PrecipitationSum is not null && index < data.PrecipitationSum.Length
-            ? data.PrecipitationSum[index]
-            : PrecipitationSum;
-        PrecipitationHours = data.PrecipitationHours is not null && index < data.PrecipitationHours.Length
-            ? data.PrecipitationHours[index]
-            : PrecipitationHours;
-        PrecipitationProbability = data.PrecipitationProbabilityMax is not null && index < data.PrecipitationProbabilityMax.Length
-            ? data.PrecipitationProbabilityMax[index]
-            : PrecipitationProbability;
+        RainSum = GetValueAtIndex(data.RainSum, index, RainSum);
+        ShowersSum = GetValueAtIndex(data.ShowersSum, index, ShowersSum);
+        SnowfallSum = GetValueAtIndex(data.SnowfallSum, index, SnowfallSum);
+        PrecipitationSum = GetValueAtIndex(data.PrecipitationSum, index, PrecipitationSum);
+        PrecipitationHours = GetValueAtIndex(data.PrecipitationHours, index, PrecipitationHours);
+        PrecipitationProbability = GetValueAtIndex(data.PrecipitationProbabilityMax, index, PrecipitationProbability);
 
         // Relative Humidity
-        RelativeHumidityMin = data.RelativeHumidityMin is not null && index < data.RelativeHumidityMin.Length
-            ? data.RelativeHumidityMin[index]
-            : RelativeHumidityMin;
-        RelativeHumidityMax = data.RelativeHumidityMax is not null && index < data.RelativeHumidityMax.Length
-            ? data.RelativeHumidityMax[index]
-            : RelativeHumidityMax;
+        RelativeHumidityMin = GetValueAtIndex(data.RelativeHumidityMin, index, RelativeHumidityMin);
+        RelativeHumidityMax = GetValueAtIndex(data.RelativeHumidityMax, index, RelativeHumidityMax);
 
         // Wind
-        WindSpeedMax = data.WindSpeedMax is not null && index < data.WindSpeedMax.Length
-            ? data.WindSpeedMax[index]
-            : WindSpeedMax;
-        WindGustMax = data.WindGustsMax is not null && index < data.WindGustsMax.Length
-            ? data.WindGustsMax[index]
-            : WindGustMax;
+        WindSpeedMax = GetValueAtIndex(data.WindSpeedMax, index, WindSpeedMax);
+        WindGustMax = GetValueAtIndex(data.WindGustsMax, index, WindGustMax);
 
         // Determine if this is the current day.
         IsCurrent = dateValue == nowValue;
