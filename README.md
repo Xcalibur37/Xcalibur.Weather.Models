@@ -4,7 +4,7 @@
 [![NuGet](https://img.shields.io/nuget/v/Xcalibur.Weather.Models.svg)](https://www.nuget.org/packages/Xcalibur.Weather.Models/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE-2.0.txt)
 
-A .NET 10 model library for weather, air quality, geocoding, astronomy, pollen, and weather alerts applications. It provides strongly-typed DTOs and domain models used to deserialize provider responses and represent current, hourly, and daily forecast data in a consistent way.
+A .NET 10 model library for weather, air quality, geocoding, astronomy, pollen, observations, current conditions, and weather alerts applications. It provides strongly-typed DTOs and domain models used to deserialize provider responses and represent current, hourly, and daily forecast data in a consistent way.
 
 **Created by**: Joshua Arzt | **Company**: Xcalibur Systems, LLC.
 
@@ -28,8 +28,8 @@ A .NET 10 model library for weather, air quality, geocoding, astronomy, pollen, 
 **Xcalibur.Weather.Models** is designed to:
 
 - Provide standardized data models for weather applications
-- Support integration with multiple provider APIs including Open-Meteo, Geocodio, OpenStreetMap, Astronomy services (IpGeo, SunriseSunset.io), Atmospore (pollen), and weather alert services (Meteoalarm, NWS, GDACS, Environment Canada, BOM, EMSC, DWD)
-- Deliver strongly-typed DTOs for current weather, hourly forecasts, daily forecasts, air quality, geocoding, astronomy, pollen, and multi-source weather alert data
+- Support integration with multiple provider APIs including Open-Meteo, Geocodio, OpenStreetMap, Astronomy services (IpGeo, SunriseSunset.io), Atmospore (pollen), observation providers (NWS, DWD, ECCC, JMA, METAR), and weather alert services (Meteoalarm, NWS, GDACS, Environment Canada, BOM, EMSC, DWD)
+- Deliver strongly-typed DTOs for current weather, hourly forecasts, daily forecasts, air quality, geocoding, astronomy, pollen, observations, current conditions, and multi-source weather alert data
 - Provide reusable forecast point models for application-level weather presentation
 - Offer location and address models for forward geocoding and lookup scenarios
 - Centralize weather-related preference enums and helper methods
@@ -42,6 +42,9 @@ A .NET 10 model library for weather, air quality, geocoding, astronomy, pollen, 
 - **HourlyForecastPoint**: Hourly forecast data for temperature, dew point, humidity, precipitation, wind, and cloud coverage
 - **DailyForecastPoint**: Daily forecast summaries including high/low temperatures, precipitation probability, and daily conditions
 - **AirQualityPoint**: Air quality measurements with support for both US AQI and European AQI values, details, and pollutant metrics for display and analysis
+- **CurrentCondition**: App-facing current condition model with merged weather metrics and source weighting support
+- **WeatherObservation**: Observation model for station-based weather readings and visibility, humidity, pressure, and storm details
+- **WeatherRegion** and **ThunderStormCondition**: Supporting observation and regional condition models
 - **SunMoonPoint**: Sun and moon-related data for astronomy and daylight features
 - **AddressLocationModel**: Application-facing location model for resolved addresses and coordinates
 - **PrecipitationTile** and **DoubleRange**: Supporting models for precipitation display and value ranges
@@ -58,6 +61,12 @@ The library includes DTOs for the following providers:
 - **OpenStreetMap / Nominatim**: Search result and nested address models for location lookup scenarios
 - **Astronomy Services**: IpGeo and SunriseSunset.io models for astronomy data, sunrise/sunset, twilight, moonrise, moonset, azimuth, and illumination
 - **Atmospore**: Pollen forecast response models including species-level counts, location data, and metadata
+- **Observations Services**:
+  - **NWS**: Station, point, cloud layer, and observation response models
+  - **DWD**: German observation and station models
+  - **ECCC**: Environment and Climate Change Canada station and observation models
+  - **JMA**: Japan Meteorological Agency AMEDAS observation and station models
+  - **METAR**: Aviation observation property models with numeric JSON conversion support
 - **Weather Alert Services**: 
   - **Meteoalarm**: European severe weather warnings
   - **NWS (National Weather Service)**: US weather alerts and warnings
@@ -79,6 +88,7 @@ The library includes DTOs for the following providers:
 - Core models:
   - `AddressLocationModel`
   - `AirQualityPoint`
+	- `CurrentCondition`
   - `DetailedForecastPoint`
   - `DailyForecastPoint`
   - `DoubleRange`
@@ -89,9 +99,12 @@ The library includes DTOs for the following providers:
   - `PollenItem`
   - `PrecipitationTile`
   - `SunMoonPoint`
+	- `ThunderStormCondition`
   - `CombinedWeatherAlertInformation`
+	- `WeatherObservation`
   - `WeatherAlertInformation`
   - `WeatherAlertItem`
+  - `WeatherRegion`
 - Base model:
   - `BaseForecastPoint`
 - Preference enums:
@@ -107,6 +120,7 @@ The library includes DTOs for the following providers:
   - `Services.Astronomy.*`
   - `Services.Atmospore.Response.*`
   - `Services.GoogleWeatherAlerts.Response.*`
+	- `Services.Observations.*`
   - `Services.WeatherAlert.Bom.*`
   - `Services.WeatherAlert.Dwd.*`
   - `Services.WeatherAlert.Emsc.*`
@@ -118,7 +132,7 @@ The library includes DTOs for the following providers:
 ## Technology
 
 - **Target Framework**: .NET 10
-- **Current Package Version**: 1.1.0
+- **Current Package Version**: 1.1.3
 - **Dependencies**:
   - Xcalibur.Extensions.MVVM.V2 (v1.0.6)
 - **Features**:
@@ -146,7 +160,7 @@ Install-Package Xcalibur.Weather.Models
 Or add to your project file:
 
 ```xml
-<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.0" />
+<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.3" />
 ```
 
 ## Use Cases
@@ -157,6 +171,7 @@ This library is ideal for:
 - Shared model packages for weather service layers and client apps
 - Geocoding and location-aware weather applications
 - Air quality monitoring dashboards
+- Current condition aggregation and observation dashboards
 - Astronomy, daylight, and sun/moon tracking features
 - Smart home, environmental, and agricultural solutions
 
@@ -167,7 +182,9 @@ Xcalibur.Weather.Models/
 ├── Implementation/                # App-facing models
 │   ├── AirQuality/               # Air quality models
 │   ├── Base/                     # Base forecast classes
+│   ├── Condition/                # Current condition models
 │   ├── Geocoding/                # Address and location models
+│   ├── Observations/             # Observation and regional models
 │   ├── Pollen/                   # Pollen information models
 │   ├── Precipitation/            # Precipitation tile models
 │   ├── SunMoon/                  # Sun and moon data models
@@ -181,6 +198,7 @@ Xcalibur.Weather.Models/
 │   ├── GoogleWeatherAlerts/      # Google Weather Alerts API
 │   ├── OpenMeteo/                # Open-Meteo weather API
 │   ├── OpenStreetMap/            # OpenStreetMap / Nominatim
+│   ├── Observations/             # Observation provider DTOs
 │   └── WeatherAlert/             # Multi-source weather alerts
 │       ├── Bom/                  # Australian BOM
 │       ├── Dwd/                  # German DWD
@@ -195,9 +213,19 @@ Xcalibur.Weather.Models/
 
 ## Latest Updates
 
-### v1.1.0
-- Added `HourlyAirQualityModel` support to `AirQualityPoint` constructor and mapping logic
+### v1.1.3
+- Fixed `MetarProperties.Visib` to accept numeric JSON tokens using `NullableDoubleFromJsonConverter`
+- Improved METAR observation deserialization reliability
+
+### v1.1.2
 - Improved compatibility for hourly air quality model consumption in app-facing models
+
+### v1.1.1
+- Added `HourlyAirQualityModel` support to `AirQualityPoint` constructor and mapping logic
+
+### v1.1.0
+- Expanded README package versioning to the 1.1.x line
+- Added support documentation for current condition and observation model areas
 
 ### v1.0.20
 - **AQI Enhancements**: Updated air quality index calculations to support both US and European metrics

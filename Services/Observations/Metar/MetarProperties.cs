@@ -37,7 +37,8 @@ public class MetarProperties
     public double? Wgst { get; set; }
 
     [JsonPropertyName("visib")]
-    public string? Visib { get; set; }
+    [JsonConverter(typeof(NullableDoubleFromJsonConverter))]
+    public double? Visib { get; set; }
 
     [JsonPropertyName("altim")]
     [JsonConverter(typeof(NullableDoubleFromJsonConverter))]
