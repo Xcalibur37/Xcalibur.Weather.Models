@@ -132,7 +132,7 @@ The library includes DTOs for the following providers:
 ## Technology
 
 - **Target Framework**: .NET 10
-- **Current Package Version**: 1.1.3
+- **Current Package Version**: 1.1.5
 - **Dependencies**:
   - Xcalibur.Extensions.MVVM.V2 (v1.0.6)
 - **Features**:
@@ -160,7 +160,7 @@ Install-Package Xcalibur.Weather.Models
 Or add to your project file:
 
 ```xml
-<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.3" />
+<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.5" />
 ```
 
 ## Use Cases
@@ -213,6 +213,12 @@ Xcalibur.Weather.Models/
 
 ## Latest Updates
 
+### v1.1.5
+- Packaged the latest observation and air-quality improvements.
+
+### v1.1.4
+- Additional maintenance updates and package revisions
+
 ### v1.1.3
 - Fixed `MetarProperties.Visib` to accept numeric JSON tokens using `NullableDoubleFromJsonConverter`
 - Improved METAR observation deserialization reliability
@@ -224,7 +230,6 @@ Xcalibur.Weather.Models/
 - Added `HourlyAirQualityModel` support to `AirQualityPoint` constructor and mapping logic
 
 ### v1.1.0
-- Expanded README package versioning to the 1.1.x line
 - Added support documentation for current condition and observation model areas
 
 ### v1.0.20

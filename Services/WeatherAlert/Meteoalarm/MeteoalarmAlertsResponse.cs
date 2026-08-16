@@ -4,32 +4,15 @@ using Xcalibur.Weather.Models.Services.WeatherAlert.Base;
 namespace Xcalibur.Weather.Models.Services.WeatherAlert.Meteoalarm
 {
     /// <summary>
-    /// Top-level response from the Meteoalarm API.
+    /// Top-level response from the Meteoalarm feeds API.
+    /// Endpoint: https://feeds.meteoalarm.org/api/v1/warnings/feeds-{countryName}
     /// </summary>
     public class MeteoalarmAlertsResponse : BaseAlertsResponse
     {
         /// <summary>
-        /// Gets or sets the list of weather alerts.
+        /// Gets or sets the list of CAP warning entries.
         /// </summary>
-        [JsonPropertyName("alerts")]
-        public List<MeteoalarmAlertResponse>? Alerts { get; set; }
-
-        /// <summary>
-        /// Gets or sets the latitude.
-        /// </summary>
-        [JsonPropertyName("latitude")]
-        public double? Latitude { get; set; }
-
-        /// <summary>
-        /// Gets or sets the longitude.
-        /// </summary>
-        [JsonPropertyName("longitude")]
-        public double? Longitude { get; set; }
-
-        /// <summary>
-        /// Gets or sets the country code.
-        /// </summary>
-        [JsonPropertyName("country")]
-        public string? Country { get; set; }
+        [JsonPropertyName("warnings")]
+        public List<MeteoalarmAlertResponse>? Warnings { get; set; }
     }
 }

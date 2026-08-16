@@ -1,54 +1,37 @@
-using System.Xml.Serialization;
+using System.Text.Json.Serialization;
 using Xcalibur.Weather.Models.Services.WeatherAlert.Base;
 
 namespace Xcalibur.Weather.Models.Services.WeatherAlert.EnvironmentCanada
 {
     /// <summary>
-    /// Represents the root feed response from Environment Canada weather alerts.
+    /// Represents the GeoJSON FeatureCollection response from the Environment Canada
+    /// GeoMet Current-Alerts layer.
+    /// Endpoint: https://geo.weather.gc.ca/geomet?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=Current-Alerts&amp;outputFormat=application/json
     /// </summary>
-    [XmlRoot("feed", Namespace = "http://www.w3.org/2005/Atom")]
     public class EnvironmentCanadaAlertsResponse : BaseAlertsResponse
     {
         /// <summary>
-        /// Gets or sets the feed title.
+        /// Gets or sets the GeoJSON collection type (typically "FeatureCollection").
         /// </summary>
-        [XmlElement("title")]
-        public string? Title { get; set; }
+        [JsonPropertyName("type")]
+        public string? Type { get; set; }
 
         /// <summary>
-        /// Gets or sets the feed subtitle.
+        /// Gets or sets the total number of matched features.
         /// </summary>
-        [XmlElement("subtitle")]
-        public string? Subtitle { get; set; }
+        [JsonPropertyName("numberMatched")]
+        public int? NumberMatched { get; set; }
 
         /// <summary>
-        /// Gets or sets the last updated timestamp.
+        /// Gets or sets the number of features returned in this response.
         /// </summary>
-        [XmlElement("updated")]
-        public string? Updated { get; set; }
+        [JsonPropertyName("numberReturned")]
+        public int? NumberReturned { get; set; }
 
         /// <summary>
-        /// Gets or sets the feed ID.
+        /// Gets or sets the list of alert features.
         /// </summary>
-        [XmlElement("id")]
-        public string? Id { get; set; }
-
-        /// <summary>
-        /// Gets or sets the logo URL.
-        /// </summary>
-        [XmlElement("logo")]
-        public string? Logo { get; set; }
-
-        /// <summary>
-        /// Gets or sets the rights/copyright information.
-        /// </summary>
-        [XmlElement("rights")]
-        public string? Rights { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of alert entries.
-        /// </summary>
-        [XmlElement("entry")]
-        public List<EnvironmentCanadaEntryResponse> Entries { get; set; } = [];
+        [JsonPropertyName("features")]
+        public List<EnvironmentCanadaFeatureResponse> Features { get; set; } = [];
     }
 }

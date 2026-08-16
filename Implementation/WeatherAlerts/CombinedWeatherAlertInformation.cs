@@ -106,33 +106,39 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
         /// <param name="data">The Meteoalarm response data.</param>
         private void MapMeteoalarm(MeteoalarmAlertsResponse? data)
         {
-            if (data?.Alerts is not { Count: > 0 }) return;
+            if (data?.Warnings is not { Count: > 0 }) return;
 
             // Add Meteoalarm as a data source
             DataSources.Add("Meteoalarm");
-            RegionCode ??= data.Country;
 
-            // Map each Meteoalarm alert to a WeatherAlertItem
-            foreach (var alert in data.Alerts)
+            // Map each CAP warning entry; use the first info block for normalised fields
+            foreach (var warning in data.Warnings)
             {
+                var cap = warning.Alert;
+                if (cap is null) continue;
+
+                // Prefer the English info block when multiple language sections are present
+                var info = cap.Info?.FirstOrDefault(i =>
+                    i.Language is null || i.Language.StartsWith("en", StringComparison.OrdinalIgnoreCase))
+                    ?? cap.Info?.FirstOrDefault();
+                if (info is null) continue;
+
                 Alerts.Add(new WeatherAlertItem
                 {
-                    Id = alert.Id,
+                    Id = cap.Identifier,
                     Source = "Meteoalarm",
-                    Event = AlertMapper.MapEventType(alert.Event),
-                    Headline = alert.Headline,
-                    Description = alert.Description,
-                    Instruction = alert.Instruction,
-                    Severity = string.IsNullOrEmpty(alert.Severity) 
-                        ? MapAwarenessLevelToSeverity(alert.AwarenessLevel) 
-                        : AlertMapper.MapSeverity(alert.Severity),
-                    Certainty = AlertMapper.MapCertainty(alert.Certainty),
-                    Urgency = AlertMapper.MapUrgency(alert.Urgency),
-                    AreaDescription = alert.Area,
-                    SenderName = alert.SenderName,
-                    Onset = ParseDateTime(alert.Onset),
-                    Expires = ParseDateTime(alert.Expires),
-                    Effective = ParseDateTime(alert.Effective)
+                    Event = AlertMapper.MapEventType(info.Event),
+                    Headline = info.Headline,
+                    Description = info.Description,
+                    Instruction = info.Instruction,
+                    Severity = AlertMapper.MapSeverity(info.Severity),
+                    Certainty = AlertMapper.MapCertainty(info.Certainty),
+                    Urgency = AlertMapper.MapUrgency(info.Urgency),
+                    AreaDescription = info.Area?.FirstOrDefault()?.AreaDesc,
+                    SenderName = info.SenderName,
+                    Onset = ParseDateTime(info.Onset),
+                    Expires = ParseDateTime(info.Expires),
+                    Effective = ParseDateTime(info.Effective)
                 });
             }
         }
@@ -230,37 +236,29 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
         /// <param name="data">The Environment Canada response data.</param>
         private void MapEnvironmentCanada(EnvironmentCanadaAlertsResponse? data)
         {
-            if (data?.Entries is not { Count: > 0 }) return;
+            if (data?.Features is not { Count: > 0 }) return;
 
             // Add Environment Canada as a data source
             DataSources.Add("Environment Canada");
 
-            // Map each Environment Canada entry to a WeatherAlertItem
-            foreach (var entry in data.Entries)
+            // Map each GeoJSON feature to a WeatherAlertItem
+            foreach (var feature in data.Features)
             {
-                var capInfo = entry.CapAlert?.Info;
-                if (capInfo is null) continue;
+                var props = feature.Properties;
+                if (props is null) continue;
 
-                // Map the Environment Canada CAP info to a WeatherAlertItem
+                // Map the Environment Canada alert properties to a WeatherAlertItem
                 Alerts.Add(new WeatherAlertItem
                 {
-                    Id = entry.CapAlert?.Identifier ?? entry.Id,
+                    Id = feature.Id,
                     Source = "Environment Canada",
-                    Event = AlertMapper.MapEventType(capInfo.Event),
-                    Headline = capInfo.Headline ?? entry.Title,
-                    Description = capInfo.Description ?? entry.Summary,
-                    Instruction = capInfo.Instruction,
-                    Severity = AlertMapper.MapSeverity(capInfo.Severity),
-                    Certainty = AlertMapper.MapCertainty(capInfo.Certainty),
-                    Urgency = AlertMapper.MapUrgency(capInfo.Urgency),
-                    AreaDescription = capInfo.Area?.AreaDesc,
-                    SenderName = capInfo.SenderName,
-                    Category = AlertMapper.MapCategory(capInfo.Category),
-                    Effective = ParseDateTime(capInfo.Effective),
-                    Expires = ParseDateTime(capInfo.Expires),
-                    Sent = ParseDateTime(entry.CapAlert?.Sent),
-                    Status = entry.CapAlert?.Status,
-                    MessageType = entry.CapAlert?.MsgType
+                    Event = AlertMapper.MapEventType(props.AlertNameEn),
+                    Headline = props.AlertNameEn,
+                    Description = props.AlertTextEn,
+                    AreaDescription = props.ZoneNameEn,
+                    SenderName = props.IssuingOffice,
+                    Effective = ParseDateTime(props.IssueTime),
+                    Expires = ParseDateTime(props.ExpiryTime)
                 });
             }
         }
@@ -271,13 +269,13 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
         /// <param name="data">The BOM response data.</param>
         private void MapBom(BomAlertsResponse? data)
         {
-            if (data?.Warnings is not { Count: > 0 }) return;
+            if (data?.Data is not { Count: > 0 }) return;
 
             // Add BOM Australia as a data source
             DataSources.Add("BOM Australia");
 
             // Map each BOM warning to a WeatherAlertItem
-            foreach (var warning in data.Warnings)
+            foreach (var warning in data.Data)
             {
                 // Map the BOM warning properties to a WeatherAlertItem
                 Alerts.Add(new WeatherAlertItem
