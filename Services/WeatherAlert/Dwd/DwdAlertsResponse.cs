@@ -26,7 +26,7 @@ public class DwdAlertsResponse : BaseAlertsResponse
     /// The warnings.
     /// </value>
     [JsonPropertyName("warnings")]
-    public Dictionary<string, Dictionary<string, DwdWarningResponse>>? Warnings { get; set; }
+    public Dictionary<string, List<DwdWarningResponse>>? Warnings { get; set; }
 
 
     /// <summary>
@@ -36,5 +36,5 @@ public class DwdAlertsResponse : BaseAlertsResponse
     /// The vorab information.
     /// </value>
     [JsonPropertyName("vorabInformation")]
-    public Dictionary<string, Dictionary<string, DwdWarningResponse>>? VorabInformation { get; set; }
+    public Dictionary<string, List<DwdWarningResponse>>? VorabInformation { get; set; }
 }

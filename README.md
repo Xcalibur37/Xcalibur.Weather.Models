@@ -132,7 +132,7 @@ The library includes DTOs for the following providers:
 ## Technology
 
 - **Target Framework**: .NET 10
-- **Current Package Version**: 1.1.5
+- **Current Package Version**: 1.1.6
 - **Dependencies**:
   - Xcalibur.Extensions.MVVM.V2 (v1.0.6)
 - **Features**:
@@ -160,7 +160,7 @@ Install-Package Xcalibur.Weather.Models
 Or add to your project file:
 
 ```xml
-<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.5" />
+Version="1.1.6" />
 ```
 
 ## Use Cases
@@ -213,8 +213,11 @@ Xcalibur.Weather.Models/
 
 ## Latest Updates
 
-### v1.1.5
+### v1.1.6
 - Packaged the latest observation and air-quality improvements.
+
+### v1.1.5
+- Packaged
 
 ### v1.1.4
 - Additional maintenance updates and package revisions

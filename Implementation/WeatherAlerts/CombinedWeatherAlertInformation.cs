@@ -18,32 +18,27 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
         /// <summary>
         /// Gets or sets the latitude.
         /// </summary>
-        public double? Latitude { get; set; }
+        public double? Latitude { get; }
 
         /// <summary>
         /// Gets or sets the longitude.
         /// </summary>
-        public double? Longitude { get; set; }
-
-        /// <summary>
-        /// Gets or sets the country/region code.
-        /// </summary>
-        public string? RegionCode { get; set; }
+        public double? Longitude { get; }
 
         /// <summary>
         /// Gets or sets the combined weather alerts from all sources.
         /// </summary>
-        public List<WeatherAlertItem> Alerts { get; set; } = [];
+        public List<WeatherAlertItem> Alerts { get; } = [];
 
         /// <summary>
         /// Gets or sets the data source name(s).
         /// </summary>
-        public List<string> DataSources { get; set; } = [];
+        public List<string> DataSources { get; } = [];
 
         /// <summary>
         /// Gets or sets the last update time.
         /// </summary>
-        public DateTime? LastUpdated { get; set; }
+        public DateTime? LastUpdated { get; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CombinedWeatherAlertInformation" /> class.
@@ -327,21 +322,6 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
             };
 
         /// <summary>
-        /// Maps Meteoalarm awareness level to severity string.
-        /// </summary>
-        /// <param name="awarenessLevel">The awareness level (1=Green, 2=Yellow, 3=Orange, 4=Red).</param>
-        /// <returns>Severity string.</returns>
-        private static AlertSeverity MapAwarenessLevelToSeverity(int? awarenessLevel) =>
-            awarenessLevel switch
-            {
-                1 => AlertSeverity.Minor,
-                2 => AlertSeverity.Moderate,
-                3 => AlertSeverity.Severe,
-                4 => AlertSeverity.Extreme,
-                _ => AlertSeverity.Unknown
-            };
-
-        /// <summary>
         /// Maps EMSC earthquake data to combined alert items.
         /// Only includes earthquakes within 50km of the user's location.
         /// Filters out Minor severity earthquakes.
@@ -410,7 +390,7 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
             DataSources.Add("DWD");
 
             // Map each DWD warning to a WeatherAlertItem
-            foreach (var warning in data.Warnings.Values.SelectMany(x => x.Values))
+            foreach (var warning in data.Warnings.Values.SelectMany(x => x))
             {
                 // Map the DWD warning properties to a WeatherAlertItem
                 Alerts.Add(new WeatherAlertItem
