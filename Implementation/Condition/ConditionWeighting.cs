@@ -5,7 +5,7 @@ namespace Xcalibur.Weather.Models.Implementation.Condition;
 /// Higher weight = more influence on the final value.
 /// Configuration values should be set by the application layer.
 /// </summary>
-public class ConditionWeightingConfig
+public class ConditionWeighting
 {
     /// <summary>
     /// Weight for observation data (Level 1).

@@ -350,7 +350,6 @@ namespace Xcalibur.Weather.Models.Implementation.AirQuality
         /// </summary>
         /// <param name="data">The data.</param>
         /// <param name="index">The index.</param>
-        /// <param name="">The .</param>
         /// <param name="timeZone">The time zone.</param>
         /// <param name="isCurrent">if set to <c>true</c> [is current].</param>
         private void Map(HourlyAirQualityModel? data, int index, string? timeZone = null, bool isCurrent = false)

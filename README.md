@@ -1,10 +1,10 @@
 # Xcalibur.Weather.Models
 
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-blue.svg)](https://dotnet.microsoft.com/)
+[![.NET 11 | 10](https://img.shields.io/badge/.NET-11.0%20%7C%2010.0-blue.svg)](https://dotnet.microsoft.com/)
 [![NuGet](https://img.shields.io/nuget/v/Xcalibur.Weather.Models.svg)](https://www.nuget.org/packages/Xcalibur.Weather.Models/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE-2.0.txt)
 
-A .NET 10 model library for weather, air quality, geocoding, astronomy, pollen, observations, current conditions, and weather alerts applications. It provides strongly-typed DTOs and domain models used to deserialize provider responses and represent current, hourly, and daily forecast data in a consistent way.
+A .NET 11 / .NET 10 model library for weather, air quality, geocoding, astronomy, pollen, observations, current conditions, and weather alerts applications. It provides strongly-typed DTOs and domain models used to deserialize provider responses and represent current, hourly, and daily forecast data in a consistent way.
 
 **Created by**: Joshua Arzt | **Company**: Xcalibur Systems, LLC.
 
@@ -47,7 +47,10 @@ A .NET 10 model library for weather, air quality, geocoding, astronomy, pollen, 
 - **WeatherRegion** and **ThunderStormCondition**: Supporting observation and regional condition models
 - **SunMoonPoint**: Sun and moon-related data for astronomy and daylight features
 - **AddressLocationModel**: Application-facing location model for resolved addresses and coordinates
-- **PrecipitationTile** and **DoubleRange**: Supporting models for precipitation display and value ranges
+- **PrecipitationTile**: Supporting model for precipitation display
+- **WmoCode** and **WmoFamily**: WMO 4677 present weather codes and broad condition families for comparing weather sources
+- **ConditionWeighting**: Weighting rules for combining data from multiple sources
+- **ObservationContribution** and **HeightTemperature**: Supporting observation models for supplemental stations and non-standard measurement heights
 - **PollenInformation**: App-facing pollen forecast from Atmospore including daily breakdowns, pollen species counts, and location data
 - **WeatherAlertInformation**: App-facing weather alert data from Google Weather Alerts API
 - **CombinedWeatherAlertInformation**: Unified weather alert data from multiple sources (Meteoalarm, NWS, GDACS, Environment Canada, BOM, EMSC, DWD)
@@ -62,7 +65,7 @@ The library includes DTOs for the following providers:
 - **Astronomy Services**: IpGeo and SunriseSunset.io models for astronomy data, sunrise/sunset, twilight, moonrise, moonset, azimuth, and illumination
 - **Atmospore**: Pollen forecast response models including species-level counts, location data, and metadata
 - **Observations Services**:
-  - **NWS**: Station, point, cloud layer, and observation response models
+  - **NWS**: Station, point, cloud layer, present weather, and observation response models
   - **DWD**: German observation and station models
   - **ECCC**: Environment and Climate Change Canada station and observation models
   - **JMA**: Japan Meteorological Agency AMEDAS observation and station models
@@ -79,6 +82,9 @@ The library includes DTOs for the following providers:
 
 ### Utilities and Preferences
 
+- **ApparentTemperatureCalculator**: Calculates "feels like" temperature from observations using the Steadman/BOM formulation
+- **ObservationWeatherCodes**: Converts observed weather into WMO 4677 codes comparable with forecast codes
+- **ThunderstormConditionParser**: Detects thunderstorm activity in METAR groups and plain-text conditions
 - **AqiValueHelper**: Maps both US AQI and European AQI values to readable descriptions and health guidance
 - **SecurityHelper**: Shared security-oriented helper functionality
 - **Preferences enums**: Theme, temperature, soil moisture, time format, and distance units
@@ -91,7 +97,9 @@ The library includes DTOs for the following providers:
 	- `CurrentCondition`
   - `DetailedForecastPoint`
   - `DailyForecastPoint`
-  - `DoubleRange`
+  - `ConditionWeighting`
+  - `HeightTemperature`
+  - `ObservationContribution`
   - `GridpointExtractedValues`
   - `HourlyForecastPoint`
   - `PollenDailyEntry`
@@ -105,6 +113,8 @@ The library includes DTOs for the following providers:
   - `WeatherAlertInformation`
   - `WeatherAlertItem`
   - `WeatherRegion`
+  - `WmoCode`
+  - `WmoFamily`
 - Base model:
   - `BaseForecastPoint`
 - Preference enums:
@@ -131,10 +141,10 @@ The library includes DTOs for the following providers:
 
 ## Technology
 
-- **Target Framework**: .NET 10
-- **Current Package Version**: 1.1.6
+- **Target Frameworks**: .NET 11 and .NET 10
+- **Current Package Version**: 1.1.7
 - **Dependencies**:
-  - Xcalibur.Extensions.MVVM.V2 (v1.0.6)
+  - Xcalibur.Extensions.MVVM.V2 (v1.0.7)
 - **Features**:
   - Implicit usings enabled
   - Nullable reference types enabled
@@ -160,7 +170,7 @@ Install-Package Xcalibur.Weather.Models
 Or add to your project file:
 
 ```xml
-Version="1.1.6" />
+<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.7" />
 ```
 
 ## Use Cases
@@ -212,6 +222,18 @@ Xcalibur.Weather.Models/
 ```
 
 ## Latest Updates
+
+### v1.1.7
+- Added `WmoCode` and `WmoFamily` for WMO 4677 present weather codes and condition families
+- Added `ObservationWeatherCodes` to convert observed weather into forecast-comparable WMO codes
+- Added `ThunderstormConditionParser` for METAR and plain-text thunderstorm detection
+- Added `ApparentTemperatureCalculator` for observation "feels like" temperatures
+- Added `ObservationContribution` and `HeightTemperature` observation models
+- Added `NwsPresentWeather` and expanded NWS, ECCC, JMA, and METAR observation models
+- Renamed `ConditionWeightingConfig` to `ConditionWeighting`
+- **Breaking Change**: Removed `DoubleRange`
+- Added .NET 11 target alongside .NET 10
+- Updated `Xcalibur.Extensions.MVVM.V2` dependency to **v1.0.7**
 
 ### v1.1.6
 - Packaged the latest observation and air-quality improvements.
@@ -369,7 +391,7 @@ Xcalibur.Weather.Models/
 
 This project is licensed under the Apache License 2.0. See the `LICENSE-2.0.txt` file included with the package for details.
 
-Copyright © 2006 - 2026, Xcalibur Systems, LLC - All Rights Reserved
+Copyright © 2006 - 2027, Xcalibur Systems, LLC - All Rights Reserved
 
 ## 🔗 Related Projects
 

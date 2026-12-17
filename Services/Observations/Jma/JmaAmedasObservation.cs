@@ -66,4 +66,15 @@ public class JmaAmedasObservation
     /// <summary>Sunshine duration last hour (h).</summary>
     [JsonPropertyName("sun1h")]
     public List<double?>? Sun1h { get; set; }
+
+    /// <summary>Visibility (m). Only reported by staffed and automated weather offices.</summary>
+    [JsonPropertyName("visibility")]
+    public List<double?>? Visibility { get; set; }
+
+    /// <summary>
+    /// Present weather code (JMA AMeDAS weather table: 0 fine, 1 cloudy ... 16 thunder; 30 unknown, 31 missing).
+    /// Only reported by staffed and automated weather offices, and only in the on-the-hour snapshots.
+    /// </summary>
+    [JsonPropertyName("weather")]
+    public List<double?>? Weather { get; set; }
 }

@@ -36,9 +36,22 @@ public class WeatherObservation
     public DateTimeOffset? Timestamp { get; set; }
 
     /// <summary>
-    /// Temperature in Celsius
+    /// Temperature in Celsius at the standard 2 m screen level
     /// </summary>
     public double? TemperatureCelsius { get; set; }
+
+    /// <summary>
+    /// Gets temperatures the station measured at heights other than the 2 m screen level
+    /// (for example, 5 cm above the ground).
+    /// </summary>
+    public List<HeightTemperature> TemperaturesAtHeight { get; } = [];
+
+    /// <summary>
+    /// Gets the apparent ("feels like") temperature in Celsius derived from the observed temperature,
+    /// humidity and wind, or <c>null</c> when any of them is unknown.
+    /// </summary>
+    public double? ApparentTemperatureCelsius =>
+        ApparentTemperatureCalculator.Calculate(TemperatureCelsius, RelativeHumidity, DewPointCelsius, WindSpeedKmh);
 
     /// <summary>
     /// Dew point in Celsius
@@ -79,6 +92,18 @@ public class WeatherObservation
     /// Cloud cover description
     /// </summary>
     public string? CloudCover { get; set; }
+
+    /// <summary>
+    /// Total cloud cover percentage (0-100)
+    /// </summary>
+    public double? CloudCoverPercent { get; set; }
+
+    /// <summary>
+    /// Observed present weather as a WMO 4677 code (the subset used by the forecast models), or <c>null</c>
+    /// when the station does not report present weather. Codes 0-3 describe sky state and are only set by
+    /// stations that would otherwise have reported precipitation, fog or thunderstorms.
+    /// </summary>
+    public int? WeatherCode { get; set; }
 
     /// <summary>
     /// Weather condition description
@@ -124,6 +149,12 @@ public class WeatherObservation
     public double? DistanceKm { get; set; }
 
     /// <summary>
+    /// Gets the nearby stations that filled fields the primary station did not report, nearest first.
+    /// Temperature, dew point and humidity always come from the primary station.
+    /// </summary>
+    public List<ObservationContribution> SupplementalSources { get; } = [];
+
+    /// <summary>
     /// Gets or sets whether thunderstorm conditions are present.
     /// True if any thunderstorm or lightning activity is detected in the Conditions field.
     /// </summary>
@@ -141,69 +172,7 @@ public class WeatherObservation
     /// </summary>
     private void ParseThunderstormConditions()
     {
-        if (string.IsNullOrEmpty(Conditions))
-        {
-            HasThunderstorms = false;
-            ThunderStormCondition = ThunderStormCondition.None;
-            return;
-        }
-
-        var conditions = Conditions.ToUpperInvariant();
-        HasThunderstorms = true;
-
-        // Check for specific thunderstorm types (order matters - most specific first)
-        if (conditions.Contains("TSGR") || conditions.Contains("TSGS"))
-        {
-            ThunderStormCondition = ThunderStormCondition.ThunderstormWithHail;
-        }
-        else if (conditions.Contains("TSRA"))
-        {
-            ThunderStormCondition = ThunderStormCondition.ThunderstormWithRain;
-        }
-        else if (conditions.Contains("TSSN"))
-        {
-            ThunderStormCondition = ThunderStormCondition.ThunderstormWithSnow;
-        }
-        else if (conditions.Contains("TSDZ"))
-        {
-            ThunderStormCondition = ThunderStormCondition.ThunderstormWithDrizzle;
-        }
-        else if (conditions.Contains("+TS"))
-        {
-            ThunderStormCondition = ThunderStormCondition.HeavyThunderstorm;
-        }
-        else if (conditions.Contains("-TS"))
-        {
-            ThunderStormCondition = ThunderStormCondition.LightThunderstorm;
-        }
-        else if (conditions.Contains("VCTS"))
-        {
-            ThunderStormCondition = ThunderStormCondition.ThunderstormInVicinity;
-        }
-        else if (conditions.Contains("TS"))
-        {
-            ThunderStormCondition = ThunderStormCondition.Thunderstorm;
-        }
-        else if (conditions.Contains("FRQ") && (conditions.Contains("LTG") || conditions.Contains("LTNG")))
-        {
-            ThunderStormCondition = ThunderStormCondition.LightningFrequent;
-        }
-        else if (conditions.Contains("OCNL") && (conditions.Contains("LTG") || conditions.Contains("LTNG")))
-        {
-            ThunderStormCondition = ThunderStormCondition.LightningOccasional;
-        }
-        else if (conditions.Contains("DSNT") && (conditions.Contains("LTG") || conditions.Contains("LTNG")))
-        {
-            ThunderStormCondition = ThunderStormCondition.LightningDistant;
-        }
-        else if (conditions.Contains("LTG") || conditions.Contains("LTNG"))
-        {
-            ThunderStormCondition = ThunderStormCondition.Lightning;
-        }
-        else
-        {
-            HasThunderstorms = false;
-            ThunderStormCondition = ThunderStormCondition.None;
-        }
+        ThunderStormCondition = ThunderstormConditionParser.Parse(Conditions);
+        HasThunderstorms = ThunderStormCondition != ThunderStormCondition.None;
     }
 }

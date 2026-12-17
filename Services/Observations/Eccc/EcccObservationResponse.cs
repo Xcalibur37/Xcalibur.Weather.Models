@@ -7,6 +7,12 @@ namespace Xcalibur.Weather.Models.Services.Observations.Eccc;
 /// </summary>
 public class EcccObservationResponse
 {
+    /// <summary>
+    /// Gets or sets the features.
+    /// </summary>
+    /// <value>
+    /// The features.
+    /// </value>
     [JsonPropertyName("features")]
     public List<EcccObservationFeature>? Features { get; set; }
 }

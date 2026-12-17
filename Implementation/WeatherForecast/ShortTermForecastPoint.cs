@@ -149,5 +149,15 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherForecast
         }
 
         #endregion
+
+        #region Methods
+
+        /// <summary>
+        /// Creates a shallow copy of this point, so values can be adjusted without changing the original.
+        /// </summary>
+        /// <returns>A copy of this point.</returns>
+        public ShortTermForecastPoint Clone() => (ShortTermForecastPoint)MemberwiseClone();
+
+        #endregion
     }
 }

@@ -7,6 +7,12 @@ namespace Xcalibur.Weather.Models.Services.Observations.Nws;
 /// </summary>
 public class NwsPointsResponse
 {
+    /// <summary>
+    /// Gets or sets the properties.
+    /// </summary>
+    /// <value>
+    /// The properties.
+    /// </value>
     [JsonPropertyName("properties")]
     public NwsPointsProperties? Properties { get; set; }
 }

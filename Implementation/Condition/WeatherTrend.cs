@@ -5,9 +5,28 @@
 /// </summary>
 public enum WeatherTrend
 {
+    /// <summary>
+    /// No data available 
+    /// </summary>
     NoData,
+
+    /// <summary>
+    /// The weather is stable
+    /// </summary>
     Stable,
+
+    /// <summary>
+    /// The weather is becoming clearer
+    /// </summary>
     Clearing,
+
+    /// <summary>
+    /// The weather is becoming cloudier
+    /// </summary>
     BecomingCloudier,
+
+    /// <summary>
+    /// The weather is becoming stormier
+    /// </summary>
     IncreasingPrecipitation
 }

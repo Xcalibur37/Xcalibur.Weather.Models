@@ -1,23 +1,23 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFrameworks>net11.0;net10.0</TargetFrameworks>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
 		<!-- NuGet Package Metadata -->
 		<PackageId>Xcalibur.Weather.Models</PackageId>
-		<Version>1.1.6</Version>
+		<Version>1.1.7</Version>
 		<Authors>Joshua Arzt</Authors>
 		<Company>Xcalibur Systems, LLC.</Company>
 		<Product>Xcalibur.Weather.Models</Product>
 		<Description>A comprehensive .NET library providing data models and DTOs for weather-related applications. Supports multiple weather service providers (OpenMeteo, Geocodio, IpGeo) with strongly-typed models for weather forecasting, air quality monitoring, and astronomical data.</Description>
-		<Copyright>Copyright © 2006 - 2026, Xcalibur Systems, LLC - All Rights Reserved</Copyright>
+		<Copyright>Copyright © 2006 - 2027, Xcalibur Systems, LLC - All Rights Reserved</Copyright>
 		<RepositoryUrl>https://github.com/Xcalibur37/Xcalibur.Weather.Models</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
 		<PackageIcon>X_logo_512.png</PackageIcon>
-		<PackageTags>weather;forecast;openmeteo;geocoding;air-quality;models;dto;weather-api;meteorology</PackageTags>
-		<PackageReleaseNotes>Packaged the latest observation and air-quality improvements.</PackageReleaseNotes>
+		<PackageTags>weather;forecast;openmeteo;geocoding;air-quality;models;dto;weather-api;meteorology;observations;wmo;metar;nws;eccc;jma;apparent-temperature</PackageTags>
+		<PackageReleaseNotes>Added WMO 4677 weather codes and families, observed-weather code conversion, thunderstorm text parsing, apparent temperature calculation, multi-station observation contributions, and NWS present-weather models. Renamed ConditionWeightingConfig to ConditionWeighting and removed DoubleRange. Added net11.0 target and updated Xcalibur.Extensions.MVVM.V2 to 1.0.7.</PackageReleaseNotes>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<EmbedUntrackedSources>true</EmbedUntrackedSources>
 		<PackageLicenseExpression></PackageLicenseExpression>
@@ -49,7 +49,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="Xcalibur.Extensions.MVVM.V2" Version="1.0.6" />
+	  <PackageReference Include="Xcalibur.Extensions.MVVM.V2" Version="1.0.7" />
 	</ItemGroup>
 
 </Project>

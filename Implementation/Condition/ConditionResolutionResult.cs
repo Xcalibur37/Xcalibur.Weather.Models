@@ -1,4 +1,4 @@
-﻿using Xcalibur.Weather.Models.Implementation.Condition;
+﻿namespace Xcalibur.Weather.Models.Implementation.Condition;
 
 /// <summary>
 /// Represents the result of resolving the current weather condition
