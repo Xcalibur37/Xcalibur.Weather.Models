@@ -7,7 +7,7 @@
 
 		<!-- NuGet Package Metadata -->
 		<PackageId>Xcalibur.Weather.Models</PackageId>
-		<Version>1.1.7</Version>
+		<Version>1.1.8</Version>
 		<Authors>Joshua Arzt</Authors>
 		<Company>Xcalibur Systems, LLC.</Company>
 		<Product>Xcalibur.Weather.Models</Product>
@@ -17,7 +17,7 @@
 		<RepositoryType>git</RepositoryType>
 		<PackageIcon>X_logo_512.png</PackageIcon>
 		<PackageTags>weather;forecast;openmeteo;geocoding;air-quality;models;dto;weather-api;meteorology;observations;wmo;metar;nws;eccc;jma;apparent-temperature</PackageTags>
-		<PackageReleaseNotes>Added WMO 4677 weather codes and families, observed-weather code conversion, thunderstorm text parsing, apparent temperature calculation, multi-station observation contributions, and NWS present-weather models. Renamed ConditionWeightingConfig to ConditionWeighting and removed DoubleRange. Added net11.0 target and updated Xcalibur.Extensions.MVVM.V2 to 1.0.7.</PackageReleaseNotes>
+		<PackageReleaseNotes>Updated WMO Code descriptions to allow simple destermination of the code meaning.</PackageReleaseNotes>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<EmbedUntrackedSources>true</EmbedUntrackedSources>
 		<PackageLicenseExpression></PackageLicenseExpression>

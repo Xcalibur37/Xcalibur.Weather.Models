@@ -142,7 +142,7 @@ The library includes DTOs for the following providers:
 ## Technology
 
 - **Target Frameworks**: .NET 11 and .NET 10
-- **Current Package Version**: 1.1.7
+- **Current Package Version**: 1.1.8
 - **Dependencies**:
   - Xcalibur.Extensions.MVVM.V2 (v1.0.7)
 - **Features**:
@@ -170,7 +170,7 @@ Install-Package Xcalibur.Weather.Models
 Or add to your project file:
 
 ```xml
-<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.7" />
+<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.8" />
 ```
 
 ## Use Cases
@@ -222,6 +222,9 @@ Xcalibur.Weather.Models/
 ```
 
 ## Latest Updates
+
+### v1.1.8
+- Added `[Description]` attributes to every `WmoCode` value, so the meaning of each code can be read at runtime
 
 ### v1.1.7
 - Added `WmoCode` and `WmoFamily` for WMO 4677 present weather codes and condition families
@@ -397,6 +400,7 @@ Copyright © 2006 - 2027, Xcalibur Systems, LLC - All Rights Reserved
 
 - **[Xcalibur.Weather.Services](https://www.nuget.org/packages/Xcalibur.Weather.Services/)** - HTTP client services for weather APIs ([GitHub](https://github.com/Xcalibur37/Xcalibur.Weather.Services))
 - **[Xcalibur.Weather.Helpers](https://www.nuget.org/packages/Xcalibur.Weather.Helpers/)** - Utility functions and conversion helpers ([GitHub](https://github.com/Xcalibur37/Xcalibur.Weather.Helpers))
+- **[Xcalibur.Weather.Analysis](https://www.nuget.org/packages/Xcalibur.Weather.Analysis/)** - Current condition resolution from observations and forecasts, with confidence and quality scoring ([GitHub](https://github.com/Xcalibur37/Xcalibur.Weather.Analysis))
 
 *Part of the Xcalibur Weather ecosystem for comprehensive weather data integration.*
 
