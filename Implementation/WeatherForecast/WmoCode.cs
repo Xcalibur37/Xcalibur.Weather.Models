@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace Xcalibur.Weather.Models.Implementation.WeatherForecast;
 
 /// <summary>
@@ -13,340 +15,440 @@ public enum WmoCode
 {
     #region 00-09: No precipitation at the station / sky and visibility phenomena
 
-    /// <summary>00: Clear sky.</summary>
+    /// <summary>Clear sky.</summary>
+    [Description("Clear sky")]
     ClearSky = 0,
 
-    /// <summary>01: Mainly clear.</summary>
+    /// <summary>Mainly clear.</summary>
+    [Description("Mainly clear")]
     MainlyClear = 1,
 
-    /// <summary>02: Partly cloudy.</summary>
+    /// <summary>Partly cloudy.</summary>
+    [Description("Partly cloudy")]
     PartlyCloudy = 2,
 
-    /// <summary>03: Overcast.</summary>
+    /// <summary>Overcast.</summary>
+    [Description("Overcast")]
     Overcast = 3,
 
-    /// <summary>04: Visibility reduced by smoke.</summary>
+    /// <summary>Visibility reduced by smoke.</summary>
+    [Description("Visibility reduced by smoke")]
     Smoke = 4,
 
-    /// <summary>05: Haze.</summary>
+    /// <summary>Haze.</summary>
+    [Description("Haze")]
     Haze = 5,
 
-    /// <summary>06: Widespread dust in suspension in the air, not raised by wind at or near the station.</summary>
+    /// <summary>Widespread dust in suspension in the air, not raised by wind at or near the station.</summary>
+    [Description("Widespread dust in suspension in the air, not raised by wind at or near the station")]
     WidespreadDust = 6,
 
-    /// <summary>07: Dust or sand raised by wind at or near the station, no well-developed whirls.</summary>
+    /// <summary>Dust or sand raised by wind at or near the station, no well-developed whirls.</summary>
+    [Description("Dust or sand raised by wind at or near the station, no well-developed whirls")]
     DustOrSandRaisedByWind = 7,
 
-    /// <summary>08: Well-developed dust or sand whirls seen at or near the station.</summary>
+    /// <summary>Well-developed dust or sand whirls seen at or near the station.</summary>
+    [Description("Well-developed dust or sand whirls seen at or near the station")]
     DustOrSandWhirls = 8,
 
-    /// <summary>09: Duststorm or sandstorm within sight, or at the station during the preceding hour.</summary>
+    /// <summary>Duststorm or sandstorm within sight, or at the station during the preceding hour.</summary>
+    [Description("Duststorm or sandstorm within sight, or at the station during the preceding hour")]
     DuststormOrSandstormInSight = 9,
 
     #endregion
 
     #region 10-19: No precipitation at the station
 
-    /// <summary>10: Mist.</summary>
+    /// <summary>Mist.</summary>
+    [Description("Mist")]
     Mist = 10,
 
-    /// <summary>11: Patches of shallow fog or ice fog.</summary>
+    /// <summary>Patches of shallow fog or ice fog.</summary>
+    [Description("Patches of shallow fog or ice fog")]
     PatchesOfShallowFog = 11,
 
-    /// <summary>12: More or less continuous shallow fog or ice fog.</summary>
+    /// <summary>More or less continuous shallow fog or ice fog.</summary>
+    [Description("More or less continuous shallow fog or ice fog")]
     ContinuousShallowFog = 12,
 
-    /// <summary>13: Lightning visible, no thunder heard.</summary>
+    /// <summary>Lightning visible, no thunder heard.</summary>
+    [Description("Lightning visible, no thunder heard")]
     LightningVisible = 13,
 
-    /// <summary>14: Precipitation within sight, not reaching the ground.</summary>
+    /// <summary>Precipitation within sight, not reaching the ground.</summary>
+    [Description("Precipitation within sight, not reaching the ground")]
     PrecipitationInSightNotReachingGround = 14,
 
-    /// <summary>15: Precipitation within sight, reaching the ground, distant (more than 5 km).</summary>
+    /// <summary>Precipitation within sight, reaching the ground, distant (more than 5 km).</summary>
+    [Description("Precipitation within sight, reaching the ground, distant (more than 5 km)")]
     DistantPrecipitation = 15,
 
-    /// <summary>16: Precipitation within sight, reaching the ground, near to but not at the station.</summary>
+    /// <summary>Precipitation within sight, reaching the ground, near to but not at the station.</summary>
+    [Description("Precipitation within sight, reaching the ground, near to but not at the station")]
     NearbyPrecipitation = 16,
 
-    /// <summary>17: Thunderstorm, but no precipitation at the time of observation.</summary>
+    /// <summary>Thunderstorm, but no precipitation at the time of observation.</summary>
+    [Description("Thunderstorm, but no precipitation at the time of observation")]
     ThunderstormNoPrecipitation = 17,
 
-    /// <summary>18: Squalls.</summary>
+    /// <summary>Squalls.</summary>
+    [Description("Squalls")]
     Squalls = 18,
 
-    /// <summary>19: Funnel cloud(s).</summary>
+    /// <summary>Funnel cloud(s).</summary>
+    [Description("Funnel cloud(s)")]
     FunnelClouds = 19,
 
     #endregion
 
     #region 20-29: Events during the preceding hour, not at the time of observation
 
-    /// <summary>20: Drizzle (not freezing) or snow grains.</summary>
+    /// <summary>Drizzle (not freezing) or snow grains.</summary>
+    [Description("Drizzle (not freezing) or snow grains")]
     RecentDrizzleOrSnowGrains = 20,
 
-    /// <summary>21: Rain (not freezing).</summary>
+    /// <summary>Rain (not freezing).</summary>
+    [Description("Rain (not freezing)")]
     RecentRain = 21,
 
-    /// <summary>22: Snow.</summary>
+    /// <summary>Snow.</summary>
+    [Description("Snow")]
     RecentSnow = 22,
 
-    /// <summary>23: Rain and snow or ice pellets.</summary>
+    /// <summary>Rain and snow or ice pellets.</summary>
+    [Description("Rain and snow or ice pellets")]
     RecentRainAndSnow = 23,
 
-    /// <summary>24: Freezing drizzle or freezing rain.</summary>
+    /// <summary>Freezing drizzle or freezing rain.</summary>
+    [Description("Freezing drizzle or freezing rain")]
     RecentFreezingDrizzleOrRain = 24,
 
-    /// <summary>25: Shower(s) of rain.</summary>
+    /// <summary>Shower(s) of rain.</summary>
+    [Description("Shower(s) of rain")]
     RecentRainShowers = 25,
 
-    /// <summary>26: Shower(s) of snow, or of rain and snow.</summary>
+    /// <summary>Shower(s) of snow, or of rain and snow.</summary>
+    [Description("Shower(s) of snow, or of rain and snow")]
     RecentSnowShowers = 26,
 
-    /// <summary>27: Shower(s) of hail, or of rain and hail.</summary>
+    /// <summary>Shower(s) of hail, or of rain and hail.</summary>
+    [Description("Shower(s) of hail, or of rain and hail")]
     RecentHailShowers = 27,
 
-    /// <summary>28: Fog or ice fog.</summary>
+    /// <summary>Fog or ice fog.</summary>
+    [Description("Fog or ice fog")]
     RecentFog = 28,
 
-    /// <summary>29: Thunderstorm (with or without precipitation).</summary>
+    /// <summary>Thunderstorm (with or without precipitation).</summary>
+    [Description("Thunderstorm (with or without precipitation)")]
     RecentThunderstorm = 29,
 
     #endregion
 
     #region 30-39: Duststorm, sandstorm, drifting or blowing snow
 
-    /// <summary>30: Slight or moderate duststorm or sandstorm, has decreased during the preceding hour.</summary>
+    /// <summary>Slight or moderate duststorm or sandstorm, has decreased during the preceding hour.</summary>
+    [Description("Slight or moderate duststorm or sandstorm, has decreased during the preceding hour")]
     SlightOrModerateDuststormDecreasing = 30,
 
-    /// <summary>31: Slight or moderate duststorm or sandstorm, no appreciable change during the preceding hour.</summary>
+    /// <summary>Slight or moderate duststorm or sandstorm, no appreciable change during the preceding hour.</summary>
+    [Description("Slight or moderate duststorm or sandstorm, no appreciable change during the preceding hour")]
     SlightOrModerateDuststormSteady = 31,
 
-    /// <summary>32: Slight or moderate duststorm or sandstorm, has begun or increased during the preceding hour.</summary>
+    /// <summary>Slight or moderate duststorm or sandstorm, has begun or increased during the preceding hour.</summary>
+    [Description("Slight or moderate duststorm or sandstorm, has begun or increased during the preceding hour")]
     SlightOrModerateDuststormIncreasing = 32,
 
-    /// <summary>33: Severe duststorm or sandstorm, has decreased during the preceding hour.</summary>
+    /// <summary>Severe duststorm or sandstorm, has decreased during the preceding hour.</summary>
+    [Description("Severe duststorm or sandstorm, has decreased during the preceding hour")]
     SevereDuststormDecreasing = 33,
 
-    /// <summary>34: Severe duststorm or sandstorm, no appreciable change during the preceding hour.</summary>
+    /// <summary>Severe duststorm or sandstorm, no appreciable change during the preceding hour.</summary>
+    [Description("Severe duststorm or sandstorm, no appreciable change during the preceding hour")]
     SevereDuststormSteady = 34,
 
-    /// <summary>35: Severe duststorm or sandstorm, has begun or increased during the preceding hour.</summary>
+    /// <summary>Severe duststorm or sandstorm, has begun or increased during the preceding hour.</summary>
+    [Description("Severe duststorm or sandstorm, has begun or increased during the preceding hour")]
     SevereDuststormIncreasing = 35,
 
-    /// <summary>36: Slight or moderate drifting snow, generally low (below eye level).</summary>
+    /// <summary>Slight or moderate drifting snow, generally low (below eye level).</summary>
+    [Description("Slight or moderate drifting snow, generally low (below eye level)")]
     SlightOrModerateDriftingSnowLow = 36,
 
-    /// <summary>37: Heavy drifting snow, generally low (below eye level).</summary>
+    /// <summary>Heavy drifting snow, generally low (below eye level).</summary>
+    [Description("Heavy drifting snow, generally low (below eye level)")]
     HeavyDriftingSnowLow = 37,
 
-    /// <summary>38: Slight or moderate blowing snow, generally high (above eye level).</summary>
+    /// <summary>Slight or moderate blowing snow, generally high (above eye level).</summary>
+    [Description("Slight or moderate blowing snow, generally high (above eye level)")]
     SlightOrModerateBlowingSnowHigh = 38,
 
-    /// <summary>39: Heavy blowing snow, generally high (above eye level).</summary>
+    /// <summary>Heavy blowing snow, generally high (above eye level).</summary>
+    [Description("Heavy blowing snow, generally high (above eye level)")]
     HeavyBlowingSnowHigh = 39,
 
     #endregion
 
     #region 40-49: Fog or ice fog at the time of observation
 
-    /// <summary>40: Fog or ice fog at a distance, not at the station during the preceding hour.</summary>
+    /// <summary>Fog or ice fog at a distance, not at the station during the preceding hour.</summary>
+    [Description("Fog or ice fog at a distance, not at the station during the preceding hour")]
     FogAtDistance = 40,
 
-    /// <summary>41: Fog or ice fog in patches.</summary>
+    /// <summary>Fog or ice fog in patches.</summary>
+    [Description("Fog or ice fog in patches")]
     FogPatches = 41,
 
-    /// <summary>42: Fog or ice fog, sky visible, has become thinner during the preceding hour.</summary>
+    /// <summary>Fog or ice fog, sky visible, has become thinner during the preceding hour.</summary>
+    [Description("Fog or ice fog, sky visible, has become thinner during the preceding hour")]
     FogThinningSkyVisible = 42,
 
-    /// <summary>43: Fog or ice fog, sky invisible, has become thinner during the preceding hour.</summary>
+    /// <summary>Fog or ice fog, sky invisible, has become thinner during the preceding hour.</summary>
+    [Description("Fog or ice fog, sky invisible, has become thinner during the preceding hour")]
     FogThinningSkyInvisible = 43,
 
-    /// <summary>44: Fog or ice fog, sky visible, no appreciable change during the preceding hour.</summary>
+    /// <summary>Fog or ice fog, sky visible, no appreciable change during the preceding hour.</summary>
+    [Description("Fog or ice fog, sky visible, no appreciable change during the preceding hour")]
     FogSteadySkyVisible = 44,
 
-    /// <summary>45: Fog or ice fog, sky invisible, no appreciable change during the preceding hour.</summary>
+    /// <summary>Fog or ice fog, sky invisible, no appreciable change during the preceding hour.</summary>
+    [Description("Fog or ice fog, sky invisible, no appreciable change during the preceding hour")]
     FogSteadySkyInvisible = 45,
 
-    /// <summary>46: Fog or ice fog, sky visible, has begun or become thicker during the preceding hour.</summary>
+    /// <summary>Fog or ice fog, sky visible, has begun or become thicker during the preceding hour.</summary>
+    [Description("Fog or ice fog, sky visible, has begun or become thicker during the preceding hour")]
     FogThickeningSkyVisible = 46,
 
-    /// <summary>47: Fog or ice fog, sky invisible, has begun or become thicker during the preceding hour.</summary>
+    /// <summary>Fog or ice fog, sky invisible, has begun or become thicker during the preceding hour.</summary>
+    [Description("Fog or ice fog, sky invisible, has begun or become thicker during the preceding hour")]
     FogThickeningSkyInvisible = 47,
 
-    /// <summary>48: Fog, depositing rime, sky visible.</summary>
+    /// <summary>Fog, depositing rime, sky visible.</summary>
+    [Description("Fog, depositing rime, sky visible")]
     DepositingRimeFogSkyVisible = 48,
 
-    /// <summary>49: Fog, depositing rime, sky invisible.</summary>
+    /// <summary>Fog, depositing rime, sky invisible.</summary>
+    [Description("Fog, depositing rime, sky invisible")]
     DepositingRimeFogSkyInvisible = 49,
 
     #endregion
 
     #region 50-59: Drizzle
 
-    /// <summary>50: Drizzle, not freezing, intermittent, slight at the time of observation.</summary>
+    /// <summary>Drizzle, not freezing, intermittent, slight at the time of observation.</summary>
+    [Description("Drizzle, not freezing, intermittent, slight at the time of observation")]
     IntermittentSlightDrizzle = 50,
 
-    /// <summary>51: Drizzle, not freezing, continuous, slight at the time of observation.</summary>
+    /// <summary>Drizzle, not freezing, continuous, slight at the time of observation.</summary>
+    [Description("Drizzle, not freezing, continuous, slight at the time of observation")]
     ContinuousSlightDrizzle = 51,
 
-    /// <summary>52: Drizzle, not freezing, intermittent, moderate at the time of observation.</summary>
+    /// <summary>Drizzle, not freezing, intermittent, moderate at the time of observation.</summary>
+    [Description("Drizzle, not freezing, intermittent, moderate at the time of observation")]
     IntermittentModerateDrizzle = 52,
 
-    /// <summary>53: Drizzle, not freezing, continuous, moderate at the time of observation.</summary>
+    /// <summary>Drizzle, not freezing, continuous, moderate at the time of observation.</summary>
+    [Description("Drizzle, not freezing, continuous, moderate at the time of observation")]
     ContinuousModerateDrizzle = 53,
 
-    /// <summary>54: Drizzle, not freezing, intermittent, heavy (dense) at the time of observation.</summary>
+    /// <summary>Drizzle, not freezing, intermittent, heavy (dense) at the time of observation.</summary>
+    [Description("Drizzle, not freezing, intermittent, heavy (dense) at the time of observation")]
     IntermittentHeavyDrizzle = 54,
 
-    /// <summary>55: Drizzle, not freezing, continuous, heavy (dense) at the time of observation.</summary>
+    /// <summary>Drizzle, not freezing, continuous, heavy (dense) at the time of observation.</summary>
+    [Description("Drizzle, not freezing, continuous, heavy (dense) at the time of observation")]
     ContinuousHeavyDrizzle = 55,
 
-    /// <summary>56: Drizzle, freezing, slight.</summary>
+    /// <summary>Drizzle, freezing, slight.</summary>
+    [Description("Drizzle, freezing, slight")]
     SlightFreezingDrizzle = 56,
 
-    /// <summary>57: Drizzle, freezing, moderate or heavy (dense).</summary>
+    /// <summary>Drizzle, freezing, moderate or heavy (dense).</summary>
+    [Description("Drizzle, freezing, moderate or heavy (dense)")]
     ModerateOrHeavyFreezingDrizzle = 57,
 
-    /// <summary>58: Drizzle and rain, slight.</summary>
+    /// <summary>Drizzle and rain, slight.</summary>
+    [Description("Drizzle and rain, slight")]
     SlightDrizzleAndRain = 58,
 
-    /// <summary>59: Drizzle and rain, moderate or heavy.</summary>
+    /// <summary>Drizzle and rain, moderate or heavy.</summary>
+    [Description("Drizzle and rain, moderate or heavy")]
     ModerateOrHeavyDrizzleAndRain = 59,
 
     #endregion
 
     #region 60-69: Rain
 
-    /// <summary>60: Rain, not freezing, intermittent, slight at the time of observation.</summary>
+    /// <summary>Rain, not freezing, intermittent, slight at the time of observation.</summary>
+    [Description("Rain, not freezing, intermittent, slight at the time of observation")]
     IntermittentSlightRain = 60,
 
-    /// <summary>61: Rain, not freezing, continuous, slight at the time of observation.</summary>
+    /// <summary>Rain, not freezing, continuous, slight at the time of observation.</summary>
+    [Description("Rain, not freezing, continuous, slight at the time of observation")]
     ContinuousSlightRain = 61,
 
-    /// <summary>62: Rain, not freezing, intermittent, moderate at the time of observation.</summary>
+    /// <summary>Rain, not freezing, intermittent, moderate at the time of observation.</summary>
+    [Description("Rain, not freezing, intermittent, moderate at the time of observation")]
     IntermittentModerateRain = 62,
 
-    /// <summary>63: Rain, not freezing, continuous, moderate at the time of observation.</summary>
+    /// <summary>Rain, not freezing, continuous, moderate at the time of observation.</summary>
+    [Description("Rain, not freezing, continuous, moderate at the time of observation")]
     ContinuousModerateRain = 63,
 
-    /// <summary>64: Rain, not freezing, intermittent, heavy at the time of observation.</summary>
+    /// <summary>Rain, not freezing, intermittent, heavy at the time of observation.</summary>
+    [Description("Rain, not freezing, intermittent, heavy at the time of observation")]
     IntermittentHeavyRain = 64,
 
-    /// <summary>65: Rain, not freezing, continuous, heavy at the time of observation.</summary>
+    /// <summary>Rain, not freezing, continuous, heavy at the time of observation.</summary>
+    [Description("Rain, not freezing, continuous, heavy at the time of observation")]
     ContinuousHeavyRain = 65,
 
-    /// <summary>66: Rain, freezing, slight.</summary>
+    /// <summary>Rain, freezing, slight.</summary>
+    [Description("Rain, freezing, slight")]
     SlightFreezingRain = 66,
 
-    /// <summary>67: Rain, freezing, moderate or heavy.</summary>
+    /// <summary>Rain, freezing, moderate or heavy.</summary>
+    [Description("Rain, freezing, moderate or heavy")]
     ModerateOrHeavyFreezingRain = 67,
 
-    /// <summary>68: Rain or drizzle and snow, slight.</summary>
+    /// <summary>Rain or drizzle and snow, slight.</summary>
+    [Description("Rain or drizzle and snow, slight")]
     SlightRainOrDrizzleAndSnow = 68,
 
-    /// <summary>69: Rain or drizzle and snow, moderate or heavy.</summary>
+    /// <summary>Rain or drizzle and snow, moderate or heavy.</summary>
+    [Description("Rain or drizzle and snow, moderate or heavy")]
     ModerateOrHeavyRainOrDrizzleAndSnow = 69,
 
     #endregion
 
     #region 70-79: Solid precipitation not in showers
 
-    /// <summary>70: Intermittent fall of snowflakes, slight at the time of observation.</summary>
+    /// <summary>Intermittent fall of snowflakes, slight at the time of observation.</summary>
+    [Description("Intermittent fall of snowflakes, slight at the time of observation")]
     IntermittentSlightSnow = 70,
 
-    /// <summary>71: Continuous fall of snowflakes, slight at the time of observation.</summary>
+    /// <summary>Continuous fall of snowflakes, slight at the time of observation.</summary>
+    [Description("Continuous fall of snowflakes, slight at the time of observation")]
     ContinuousSlightSnow = 71,
 
-    /// <summary>72: Intermittent fall of snowflakes, moderate at the time of observation.</summary>
+    /// <summary>Intermittent fall of snowflakes, moderate at the time of observation.</summary>
+    [Description("Intermittent fall of snowflakes, moderate at the time of observation")]
     IntermittentModerateSnow = 72,
 
-    /// <summary>73: Continuous fall of snowflakes, moderate at the time of observation.</summary>
+    /// <summary>Continuous fall of snowflakes, moderate at the time of observation.</summary>
+    [Description("Continuous fall of snowflakes, moderate at the time of observation")]
     ContinuousModerateSnow = 73,
 
-    /// <summary>74: Intermittent fall of snowflakes, heavy at the time of observation.</summary>
+    /// <summary>Intermittent fall of snowflakes, heavy at the time of observation.</summary>
+    [Description("Intermittent fall of snowflakes, heavy at the time of observation")]
     IntermittentHeavySnow = 74,
 
-    /// <summary>75: Continuous fall of snowflakes, heavy at the time of observation.</summary>
+    /// <summary>Continuous fall of snowflakes, heavy at the time of observation.</summary>
+    [Description("Continuous fall of snowflakes, heavy at the time of observation")]
     ContinuousHeavySnow = 75,
 
-    /// <summary>76: Diamond dust (with or without fog).</summary>
+    /// <summary>Diamond dust (with or without fog).</summary>
+    [Description("Diamond dust (with or without fog)")]
     DiamondDust = 76,
 
-    /// <summary>77: Snow grains (with or without fog).</summary>
+    /// <summary>Snow grains (with or without fog).</summary>
+    [Description("Snow grains (with or without fog)")]
     SnowGrains = 77,
 
-    /// <summary>78: Isolated star-like snow crystals (with or without fog).</summary>
+    /// <summary>Isolated star-like snow crystals (with or without fog).</summary>
+    [Description("Isolated star-like snow crystals (with or without fog)")]
     SnowCrystals = 78,
 
-    /// <summary>79: Ice pellets.</summary>
+    /// <summary>Ice pellets.</summary>
+    [Description("Ice pellets")]
     IcePellets = 79,
 
     #endregion
 
     #region 80-90: Showers
 
-    /// <summary>80: Rain shower(s), slight.</summary>
+    /// <summary>Rain shower(s), slight.</summary>
+    [Description("Rain shower(s), slight")]
     SlightRainShowers = 80,
 
-    /// <summary>81: Rain shower(s), moderate or heavy.</summary>
+    /// <summary>Rain shower(s), moderate or heavy.</summary>
+    [Description("Rain shower(s), moderate or heavy")]
     ModerateOrHeavyRainShowers = 81,
 
-    /// <summary>82: Rain shower(s), violent.</summary>
+    /// <summary>Rain shower(s), violent.</summary>
+    [Description("Rain shower(s), violent")]
     ViolentRainShowers = 82,
 
-    /// <summary>83: Shower(s) of rain and snow mixed, slight.</summary>
+    /// <summary>Shower(s) of rain and snow mixed, slight.</summary>
+    [Description("Shower(s) of rain and snow mixed, slight")]
     SlightRainAndSnowShowers = 83,
 
-    /// <summary>84: Shower(s) of rain and snow mixed, moderate or heavy.</summary>
+    /// <summary>Shower(s) of rain and snow mixed, moderate or heavy.</summary>
+    [Description("Shower(s) of rain and snow mixed, moderate or heavy")]
     ModerateOrHeavyRainAndSnowShowers = 84,
 
-    /// <summary>85: Snow shower(s), slight.</summary>
+    /// <summary>Snow shower(s), slight.</summary>
+    [Description("Snow shower(s), slight")]
     SlightSnowShowers = 85,
 
-    /// <summary>86: Snow shower(s), moderate or heavy.</summary>
+    /// <summary>Snow shower(s), moderate or heavy.</summary>
+    [Description("Snow shower(s), moderate or heavy")]
     ModerateOrHeavySnowShowers = 86,
 
-    /// <summary>87: Shower(s) of snow pellets or small hail, with or without rain or rain and snow mixed, slight.</summary>
+    /// <summary>Shower(s) of snow pellets or small hail, with or without rain or rain and snow mixed, slight.</summary>
+    [Description("Shower(s) of snow pellets or small hail, with or without rain or rain and snow mixed, slight")]
     SlightSnowPelletShowers = 87,
 
-    /// <summary>88: Shower(s) of snow pellets or small hail, with or without rain or rain and snow mixed, moderate or heavy.</summary>
+    /// <summary>Shower(s) of snow pellets or small hail, with or without rain or rain and snow mixed, moderate or heavy.</summary>
+    [Description("Shower(s) of snow pellets or small hail, with or without rain or rain and snow mixed, moderate or heavy")]
     ModerateOrHeavySnowPelletShowers = 88,
 
-    /// <summary>89: Shower(s) of hail, with or without rain or rain and snow mixed, not associated with thunder, slight.</summary>
+    /// <summary>Shower(s) of hail, with or without rain or rain and snow mixed, not associated with thunder, slight.</summary>
+    [Description("Shower(s) of hail, with or without rain or rain and snow mixed, not associated with thunder, slight")]
     SlightHailShowers = 89,
 
-    /// <summary>90: Shower(s) of hail, with or without rain or rain and snow mixed, not associated with thunder, moderate or heavy.</summary>
+    /// <summary>Shower(s) of hail, with or without rain or rain and snow mixed, not associated with thunder, moderate or heavy.</summary>
+    [Description("Shower(s) of hail, with or without rain or rain and snow mixed, not associated with thunder, moderate or heavy")]
     ModerateOrHeavyHailShowers = 90,
 
     #endregion
 
     #region 91-99: Thunderstorm
 
-    /// <summary>91: Slight rain at the time of observation; thunderstorm during the preceding hour but not at the time of observation.</summary>
+    /// <summary>Slight rain at the time of observation; thunderstorm during the preceding hour but not at the time of observation.</summary>
+    [Description("Slight rain at the time of observation; thunderstorm during the preceding hour but not at the time of observation")]
     SlightRainAfterThunderstorm = 91,
 
-    /// <summary>92: Moderate or heavy rain at the time of observation; thunderstorm during the preceding hour but not at the time of observation.</summary>
+    /// <summary>Moderate or heavy rain at the time of observation; thunderstorm during the preceding hour but not at the time of observation.</summary>
+    [Description("Moderate or heavy rain at the time of observation; thunderstorm during the preceding hour but not at the time of observation")]
     ModerateOrHeavyRainAfterThunderstorm = 92,
 
-    /// <summary>93: Slight snow, or rain and snow mixed, or hail at the time of observation; thunderstorm during the preceding hour but not at the time of observation.</summary>
+    /// <summary>Slight snow, or rain and snow mixed, or hail at the time of observation; thunderstorm during the preceding hour but not at the time of observation.</summary>
+    [Description("Slight snow, or rain and snow mixed, or hail at the time of observation; thunderstorm during the preceding hour but not at the time of observation")]
     SlightSnowAfterThunderstorm = 93,
 
-    /// <summary>94: Moderate or heavy snow, or rain and snow mixed, or hail at the time of observation; thunderstorm during the preceding hour but not at the time of observation.</summary>
+    /// <summary>Moderate or heavy snow, or rain and snow mixed, or hail at the time of observation; thunderstorm during the preceding hour but not at the time of observation.</summary>
+    [Description("Moderate or heavy snow, or rain and snow mixed, or hail at the time of observation; thunderstorm during the preceding hour but not at the time of observation")]
     ModerateOrHeavySnowAfterThunderstorm = 94,
 
-    /// <summary>95: Thunderstorm, slight or moderate, without hail but with rain and/or snow at the time of observation.</summary>
+    /// <summary>Thunderstorm, slight or moderate, without hail but with rain and/or snow at the time of observation.</summary>
+    [Description("Thunderstorm, slight or moderate, without hail but with rain and/or snow at the time of observation")]
     Thunderstorm = 95,
 
-    /// <summary>96: Thunderstorm, slight or moderate, with hail at the time of observation.</summary>
+    /// <summary>Thunderstorm, slight or moderate, with hail at the time of observation.</summary>
+    [Description("Thunderstorm, slight or moderate, with hail at the time of observation")]
     ThunderstormWithSlightHail = 96,
 
-    /// <summary>97: Thunderstorm, heavy, without hail but with rain and/or snow at the time of observation.</summary>
+    /// <summary>Thunderstorm, heavy, without hail but with rain and/or snow at the time of observation.</summary>
+    [Description("Thunderstorm, heavy, without hail but with rain and/or snow at the time of observation")]
     HeavyThunderstorm = 97,
 
-    /// <summary>98: Thunderstorm combined with duststorm or sandstorm at the time of observation.</summary>
+    /// <summary>Thunderstorm combined with duststorm or sandstorm at the time of observation.</summary>
+    [Description("Thunderstorm combined with duststorm or sandstorm at the time of observation")]
     ThunderstormWithDuststorm = 98,
 
-    /// <summary>99: Thunderstorm, heavy, with hail at the time of observation.</summary>
+    /// <summary>Thunderstorm, heavy, with hail at the time of observation.</summary>
+    [Description("Thunderstorm, heavy, with hail at the time of observation")]
     ThunderstormWithHeavyHail = 99
 
     #endregion
