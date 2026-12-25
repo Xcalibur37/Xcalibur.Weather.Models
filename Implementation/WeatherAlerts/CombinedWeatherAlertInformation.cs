@@ -213,7 +213,7 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
                 {
                     Id = props.EventIdString,
                     Source = "GDACS",
-                    Event = AlertMapper.MapEventType(props.EventType),
+                    Event = MapGdacsEventType(props.EventType),
                     Headline = props.EventName,
                     Description = props.Description,
                     Severity = MapGdacsAlertLevelToSeverity(props.AlertLevel),
@@ -224,6 +224,18 @@ namespace Xcalibur.Weather.Models.Implementation.WeatherAlerts
                 });
             }
         }
+
+        private static AlertEventType MapGdacsEventType(string? eventType) =>
+            eventType?.Trim().ToUpperInvariant() switch
+            {
+                "EQ" => AlertEventType.Earthquake,
+                "TC" => AlertEventType.TropicalCyclone,
+                "FL" => AlertEventType.Flood,
+                "VO" => AlertEventType.Volcano,
+                "DR" => AlertEventType.Drought,
+                "WF" => AlertEventType.Fire,
+                _ => AlertMapper.MapEventType(eventType)
+            };
 
         /// <summary>
         /// Maps Environment Canada data to combined alert items.

@@ -31,7 +31,7 @@ public static partial class AlertMapper
     [GeneratedRegex(@"\bhail\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex HailPattern();
 
-    [GeneratedRegex(@"\b(high|strong|damaging|extreme)\s*wind\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"\b(high|strong|damaging|extreme)\s*winds?\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex HighWindPattern();
 
     [GeneratedRegex(@"\bgale\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
@@ -64,13 +64,13 @@ public static partial class AlertMapper
     [GeneratedRegex(@"\b(extreme|excessive)\s*cold\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex ExtremeColdPattern();
 
-    [GeneratedRegex(@"\bflash\s*flood\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"\bflash\s*flood(s|ing)?\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex FlashFloodPattern();
 
-    [GeneratedRegex(@"\bcoastal\s*flood\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"\bcoastal\s*flood(s|ing)?\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex CoastalFloodPattern();
 
-    [GeneratedRegex(@"\bflood\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"\bflood(s|ing)?\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex FloodPattern();
 
     [GeneratedRegex(@"\btsunami\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
@@ -82,7 +82,7 @@ public static partial class AlertMapper
     [GeneratedRegex(@"\bhigh\s*water\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex HighWaterPattern();
 
-    [GeneratedRegex(@"\b(heavy|torrential)\s*rain\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"\b(rain|rainfall|downpour)\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex RainPattern();
 
     [GeneratedRegex(@"\bhigh\s*surf\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
@@ -136,9 +136,6 @@ public static partial class AlertMapper
     // Normalization Patterns
     [GeneratedRegex(@"\s+", RegexOptions.Compiled)]
     private static partial Regex WhitespacePattern();
-
-    [GeneratedRegex(@"\b(warning|watch|advisory|statement|alert)\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
-    private static partial Regex CommonSuffixPattern();
 
     #endregion
     #region Urgency Mapping
@@ -267,9 +264,15 @@ public static partial class AlertMapper
 
         var normalized = NormalizeEventString(eventType);
 
-        // Tornado
+        // Specific hazards must precede broader terms such as wind, ice and flood.
+        if (WaterspoutPattern().IsMatch(normalized))
+            return AlertEventType.Waterspout;
         if (TornadoPattern().IsMatch(normalized))
             return AlertEventType.Tornado;
+
+        // A hurricane-force wind warning describes winds, not necessarily a hurricane.
+        if (HurricaneForceWindPattern().IsMatch(normalized))
+            return AlertEventType.HighWind;
 
         // Hurricane/Typhoon/Tropical
         if (HurricanePattern().IsMatch(normalized))
@@ -278,36 +281,58 @@ public static partial class AlertMapper
             return AlertEventType.Typhoon;
         if (TropicalStormPattern().IsMatch(normalized))
             return AlertEventType.TropicalStorm;
+        if (TropicalDepressionPattern().IsMatch(normalized))
+            return AlertEventType.TropicalDepression;
+        if (TropicalCyclonePattern().IsMatch(normalized))
+            return AlertEventType.TropicalCyclone;
 
         // Thunderstorm
         if (SevereThunderstormPattern().IsMatch(normalized))
             return AlertEventType.SevereThunderstorm;
         if (ThunderstormPattern().IsMatch(normalized))
             return AlertEventType.Thunderstorm;
+        if (LightningPattern().IsMatch(normalized))
+            return AlertEventType.Lightning;
 
         // Hail
         if (HailPattern().IsMatch(normalized))
             return AlertEventType.Hail;
 
-        // Wind
-        if (HighWindPattern().IsMatch(normalized))
-            return AlertEventType.HighWind;
-        if (GalePattern().IsMatch(normalized))
-            return AlertEventType.Gale;
+        // Wind chill is a temperature hazard, not a wind hazard.
+        if (ExtremeWindChillPattern().IsMatch(normalized))
+            return AlertEventType.ExtremeCold;
+        if (WindChillPattern().IsMatch(normalized))
+            return AlertEventType.WindChill;
 
         // Winter Weather
         if (BlizzardPattern().IsMatch(normalized))
             return AlertEventType.Blizzard;
         if (WinterStormPattern().IsMatch(normalized))
             return AlertEventType.WinterStorm;
-        if (SnowPattern().IsMatch(normalized) && !AvalanchePattern().IsMatch(normalized))
+        if (AvalanchePattern().IsMatch(normalized))
+            return AlertEventType.Avalanche;
+        if (SnowSquallPattern().IsMatch(normalized))
+            return AlertEventType.SnowSquall;
+        if (WinterWeatherPattern().IsMatch(normalized))
+            return AlertEventType.WinterWeather;
+        if (SnowPattern().IsMatch(normalized))
             return AlertEventType.Snow;
+        if (FreezingFogPattern().IsMatch(normalized))
+            return AlertEventType.Fog;
+
+        // Flooding, including ice-jam flooding, takes precedence over ice.
+        if (StormSurgePattern().IsMatch(normalized))
+            return AlertEventType.StormSurge;
+        if (FlashFloodPattern().IsMatch(normalized))
+            return AlertEventType.FlashFlood;
+        if (CoastalFloodPattern().IsMatch(normalized))
+            return AlertEventType.CoastalFlood;
+        if (FloodPattern().IsMatch(normalized))
+            return AlertEventType.Flood;
         if (IcePattern().IsMatch(normalized))
             return AlertEventType.Ice;
         if (FrostPattern().IsMatch(normalized))
             return AlertEventType.Frost;
-        if (AvalanchePattern().IsMatch(normalized))
-            return AlertEventType.Avalanche;
 
         // Temperature
         if (ExcessiveHeatPattern().IsMatch(normalized))
@@ -316,18 +341,14 @@ public static partial class AlertMapper
             return AlertEventType.Heat;
         if (ExtremeColdPattern().IsMatch(normalized))
             return AlertEventType.ExtremeCold;
+        if (ColdPattern().IsMatch(normalized))
+            return AlertEventType.Cold;
+        if (DroughtPattern().IsMatch(normalized))
+            return AlertEventType.Drought;
 
-        // Flood
-        if (FlashFloodPattern().IsMatch(normalized))
-            return AlertEventType.FlashFlood;
-        if (CoastalFloodPattern().IsMatch(normalized))
-            return AlertEventType.CoastalFlood;
-        if (FloodPattern().IsMatch(normalized))
-            return AlertEventType.Flood;
+        // Water hazards
         if (TsunamiPattern().IsMatch(normalized))
             return AlertEventType.Tsunami;
-        if (StormSurgePattern().IsMatch(normalized))
-            return AlertEventType.StormSurge;
         if (HighWaterPattern().IsMatch(normalized))
             return AlertEventType.HighWater;
 
@@ -342,6 +363,16 @@ public static partial class AlertMapper
             return AlertEventType.RipCurrent;
         if (SmallCraftPattern().IsMatch(normalized))
             return AlertEventType.SmallCraft;
+        if (HazardousSeasPattern().IsMatch(normalized))
+            return AlertEventType.HazardousSeas;
+        if (BeachHazardsPattern().IsMatch(normalized))
+            return AlertEventType.BeachHazards;
+        if (GalePattern().IsMatch(normalized))
+            return AlertEventType.Gale;
+        if (HighWindPattern().IsMatch(normalized))
+            return AlertEventType.HighWind;
+        if (MarinePattern().IsMatch(normalized))
+            return AlertEventType.Marine;
 
         // Fire
         if (RedFlagPattern().IsMatch(normalized))
@@ -356,10 +387,14 @@ public static partial class AlertMapper
             return AlertEventType.Smoke;
         if (DustStormPattern().IsMatch(normalized))
             return AlertEventType.DustStorm;
+        if (DustPattern().IsMatch(normalized))
+            return AlertEventType.Dust;
         if (FogPattern().IsMatch(normalized))
             return AlertEventType.Fog;
 
         // Geophysical
+        if (VolcanicAshPattern().IsMatch(normalized))
+            return AlertEventType.VolcanicAsh;
         if (EarthquakePattern().IsMatch(normalized))
             return AlertEventType.Earthquake;
         if (VolcanoPattern().IsMatch(normalized))
@@ -376,6 +411,8 @@ public static partial class AlertMapper
             return AlertEventType.HazardousMaterials;
         if (NuclearPowerPlantPattern().IsMatch(normalized))
             return AlertEventType.NuclearPowerPlant;
+        if (WindPattern().IsMatch(normalized))
+            return AlertEventType.Wind;
 
         // If no specific match is found, return Other
         return AlertEventType.Other;
@@ -386,14 +423,8 @@ public static partial class AlertMapper
     /// </summary>
     private static string NormalizeEventString(string eventType)
     {
-        // Remove extra whitespace and common punctuation
-        var normalized = WhitespacePattern().Replace(eventType, " ").Trim();
-
-        // Remove common suffixes
-        normalized = CommonSuffixPattern().Replace(normalized, "");
-
-        // Remove any remaining non-alphanumeric characters except spaces
-        return normalized.Trim();
+        var normalized = EventSeparatorPattern().Replace(eventType, " ");
+        return WhitespacePattern().Replace(normalized, " ").Trim();
     }
 
     #endregion

@@ -55,6 +55,8 @@ A .NET 11 / .NET 10 model library for weather, air quality, geocoding, astronomy
 - **WeatherAlertInformation**: App-facing weather alert data from Google Weather Alerts API
 - **CombinedWeatherAlertInformation**: Unified weather alert data from multiple sources (Meteoalarm, NWS, GDACS, Environment Canada, BOM, EMSC, DWD)
 
+`AlertMapper.MapEventType` classifies English event names into hazard types, including winter weather, wind chill, tropical cyclones, drought, marine hazards, dust, and volcanic ash. More specific hazards take precedence over broader matching terms; unknown nonempty names remain `Other`, and empty names are `Unknown`. GDACS event codes are interpreted in the GDACS integration rather than as generic event names. Classification does not translate non-English event text or infer a hazard from an alert description.
+
 ### Provider Models
 
 The library includes DTOs for the following providers:
@@ -142,7 +144,7 @@ The library includes DTOs for the following providers:
 ## Technology
 
 - **Target Frameworks**: .NET 11 and .NET 10
-- **Current Package Version**: 1.1.8
+- **Current Package Version**: 1.1.9
 - **Dependencies**:
   - Xcalibur.Extensions.MVVM.V2 (v1.0.7)
 - **Features**:
@@ -170,7 +172,7 @@ Install-Package Xcalibur.Weather.Models
 Or add to your project file:
 
 ```xml
-<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.8" />
+<PackageReference Include="Xcalibur.Weather.Models" Version="1.1.9" />
 ```
 
 ## Use Cases
@@ -222,6 +224,15 @@ Xcalibur.Weather.Models/
 ```
 
 ## Latest Updates
+
+### v1.1.9
+- Improved `AlertMapper.MapEventType` so fewer alerts are classified as `Other`
+- Added `AlertEventType` values: `TropicalCyclone`, `TropicalDepression`, `Waterspout`, `Lightning`, `Wind`, `WinterWeather`, `SnowSquall`, `Cold`, `WindChill`, `Drought`, `HazardousSeas`, `BeachHazards`, `Marine`, `Dust`, and `VolcanicAsh`
+- GDACS event codes (`EQ`, `TC`, `FL`, `VO`, `DR`, `WF`) now map to matching event types
+- Fixed special weather statements being classified as `Other`
+- **Behavior Change**: Hurricane force wind alerts now map to `HighWind`, extreme wind chill to `ExtremeCold`, freezing fog to `Fog`, ice jam flooding to `Flood`, and storm surge takes precedence over flooding
+- **Behavior Change**: Any rain or rainfall alert now maps to `Rain`, not only heavy or torrential rain (freezing rain remains `Ice`)
+- Changed the `AlertEventType.Other` description to "General alert"
 
 ### v1.1.8
 - Added `[Description]` attributes to every `WmoCode` value, so the meaning of each code can be read at runtime

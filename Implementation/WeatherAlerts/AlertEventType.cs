@@ -63,6 +63,26 @@ public enum AlertEventType
     [Description("Typhoon (Pacific hurricane)")]
     Typhoon = 107,
 
+    /// <summary>A tropical cyclone whose intensity is not specified.</summary>
+    [Description("Tropical cyclone")]
+    TropicalCyclone = 108,
+
+    /// <summary>A tropical depression.</summary>
+    [Description("Tropical depression")]
+    TropicalDepression = 109,
+
+    /// <summary>A rotating column of air over water.</summary>
+    [Description("Waterspout")]
+    Waterspout = 110,
+
+    /// <summary>Lightning hazard.</summary>
+    [Description("Lightning")]
+    Lightning = 111,
+
+    /// <summary>Wind hazard without a specified extreme intensity.</summary>
+    [Description("Wind")]
+    Wind = 112,
+
     // Winter Weather Events
     /// <summary>
     /// Blizzard conditions.
@@ -100,6 +120,14 @@ public enum AlertEventType
     [Description("Avalanche warning")]
     Avalanche = 205,
 
+    /// <summary>Winter weather or mixed precipitation.</summary>
+    [Description("Winter weather")]
+    WinterWeather = 206,
+
+    /// <summary>A snow squall.</summary>
+    [Description("Snow squall")]
+    SnowSquall = 207,
+
     // Temperature Extremes
     /// <summary>
     /// Excessive heat.
@@ -118,6 +146,14 @@ public enum AlertEventType
     /// </summary>
     [Description("Extreme cold or wind chill")]
     ExtremeCold = 302,
+
+    /// <summary>Cold temperatures without a specified extreme intensity.</summary>
+    [Description("Cold")]
+    Cold = 303,
+
+    /// <summary>Wind chill without a specified extreme intensity.</summary>
+    [Description("Wind chill")]
+    WindChill = 304,
 
     // Water-Related Events
     /// <summary>
@@ -162,6 +198,10 @@ public enum AlertEventType
     [Description("High water or river flooding")]
     HighWater = 406,
 
+    /// <summary>Drought or prolonged water shortage.</summary>
+    [Description("Drought")]
+    Drought = 407,
+
     // Marine/Coastal Events
     /// <summary>
     /// High surf or dangerous waves.
@@ -186,6 +226,18 @@ public enum AlertEventType
     /// </summary>
     [Description("Gale warning")]
     Gale = 503,
+
+    /// <summary>Hazardous seas or waves.</summary>
+    [Description("Hazardous seas")]
+    HazardousSeas = 504,
+
+    /// <summary>Unspecified beach hazards.</summary>
+    [Description("Beach hazards")]
+    BeachHazards = 505,
+
+    /// <summary>A marine weather hazard not otherwise specified.</summary>
+    [Description("Marine weather hazard")]
+    Marine = 506,
 
     // Fire Weather Events
     /// <summary>
@@ -225,6 +277,10 @@ public enum AlertEventType
     [Description("Fog advisory")]
     Fog = 703,
 
+    /// <summary>Blowing or suspended dust.</summary>
+    [Description("Dust")]
+    Dust = 704,
+
     // Geophysical Events
     /// <summary>
     /// Earthquake.
@@ -243,6 +299,10 @@ public enum AlertEventType
     /// </summary>
     [Description("Landslide or mudslide")]
     Landslide = 802,
+
+    /// <summary>Volcanic ash or ashfall.</summary>
+    [Description("Volcanic ash")]
+    VolcanicAsh = 803,
 
     // Other Events
     /// <summary>
@@ -272,6 +332,6 @@ public enum AlertEventType
     /// <summary>
     /// Other event type not covered by standard categories.
     /// </summary>
-    [Description("Other event type not covered by standard categories")]
+    [Description("General alert")]
     Other = 999
 }
